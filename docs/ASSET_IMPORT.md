@@ -1,5 +1,21 @@
 # Asset import guide
 
+## Placeholders (checked in, replaceable)
+
+`tools/gen_placeholders.gd` generates deterministic PNG and WAV
+placeholders at locked sizes. MUSE and SUNO finals overwrite the same
+paths. Rerun after any size change:
+`godot --headless --path . --script res://tools/gen_placeholders.gd`
+
+Mapping to the LibreSprite convention (`prompts/art/libresprite/`):
+one `anim_<tag>.png` strip per tag later replaces the single
+`<id>.png` MVP strip. Portraits, icons, VFX and backgrounds already
+match final paths. Audio placeholders are `.wav`; SUNO finals arrive
+as `.ogg` and the wiring switches extension in Prompt 10.
+
+`audio/music/menu-song.mp3` predates this pipeline. Verify its license
+and origin before any release, or delete it once `menu.wav` is replaced.
+
 ## Choice: Resources (.tres) for data
 
 Game content (heroes, enemies, abilities, items, encounters, zones,

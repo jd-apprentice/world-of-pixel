@@ -81,5 +81,5 @@ CHANGELOG entry.
 | 11 | `code/11-qa-balance.md` | pending | 1.0.0 |
 | 12 | `code/12-build-release.md` | pending | 1.0.0 |
 | ART-01..07, BG-01..04, UI-01..05 | `art/` | pending | 1.0.0 |
-| Briefs (MUSE-ready) | `art/briefs/` + `art/libresprite/` | in-progress | — |
+| Briefs (MUSE-ready) | `art/briefs/` + `art/libresprite/` | done | — |
 | AUDIO-01..08 | `audio/` | pending | 1.0.0 |
