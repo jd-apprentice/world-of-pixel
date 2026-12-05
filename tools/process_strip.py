@@ -70,6 +70,24 @@ def main() -> None:
         parts.append((cur, x1))
         split.extend([p for p in parts if p[1] - p[0] > 20])
     print("split:", split)
+    # uniform scale: fit the largest figure, apply to all (locked design scale)
+    sizes = []
+    for (x0, x1) in split[:4]:
+        if x1 - x0 > 700:
+            x1 = x0 + 660
+        top, bot, left, right = h, 0, x1, x0
+        for y in range(0, h, 2):
+            for x in range(x0, x1, 2):
+                if px[x, y][3] > 0:
+                    top = min(top, y)
+                    bot = max(bot, y)
+                    left = min(left, x)
+                    right = max(right, x)
+        sizes.append((left, top, right, bot))
+    max_h = max(b - t for (_, t, _, b) in sizes)
+    max_w = max(r - l for (l, _, r, _) in sizes)
+    scale = min(56.0 / max_h, 60.0 / max_w)
+    print("uniform scale:", scale)
     figs = []
     for (x0, x1) in split[:4]:
         if x1 - x0 > 700:
@@ -83,12 +101,12 @@ def main() -> None:
         figs.append(crop)
     strip = Image.new("RGBA", (cell * 4, cell), (0, 0, 0, 0))
     for i, fig in enumerate(figs):
-        scale = 56.0 / fig.size[1]
         nw = max(1, int(fig.size[0] * scale))
-        small = fig.resize((nw, 56), Image.LANCZOS)
-        strip.alpha = strip.load()
+        nh = max(1, int(fig.size[1] * scale))
+        small = fig.resize((nw, nh), Image.LANCZOS)
         ox = i * cell + (cell - nw) // 2
-        strip.paste(small, (ox, cell - 4 - 56), small)
+        oy = cell - 4 - nh
+        strip.paste(small, (ox, oy), small)
     # frame 4: white silhouette of frame 1
     f1 = strip.crop((0, 0, cell, cell))
     white = Image.new("RGBA", (cell, cell), (0, 0, 0, 0))
