@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `art/briefs/knight-sprite-v2.md`: new. Adapts the user 12-frame
+  chibi spec to game constraints (right-facing, 64x64 strip, MVP
+  frame set). Supersedes `BRIEF-knight-sprite.md` for the knight.
+
 - `audio/AUDIO-01-menu.md`: done. User-delivered SUNO main menu
   theme at `audio/music/menu-song.mp3`. Wiring in Prompt 10.
 

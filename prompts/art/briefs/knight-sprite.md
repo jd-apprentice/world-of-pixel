@@ -3,7 +3,7 @@ id: BRIEF-knight-sprite
 kind: sprite
 target: assets/characters/heroes/knight/knight.png
 size: 64x64 per frame, 4 frames (idle, move, attack, hit)
-status: ready-for-muse
+status: superseded by BRIEF-knight-sprite-v2.md
 ---
 
 ```text
