@@ -74,7 +74,13 @@ def main() -> None:
     sizes = []
     for (x0, x1) in split[:4]:
         if x1 - x0 > 700:
-            x1 = x0 + 660
+            # wide blob: cut at the last really-dark column (silhouette
+            # shading is light gray, the figure has dark outlines)
+            edge = x0
+            for x in range(x0, x1):
+                if any(sum(px[x, y]) < 300 for y in range(0, h, 4)):
+                    edge = x
+            x1 = edge + 4
         top, bot, left, right = h, 0, x1, x0
         for y in range(0, h, 2):
             for x in range(x0, x1, 2):
@@ -91,7 +97,11 @@ def main() -> None:
     figs = []
     for (x0, x1) in split[:4]:
         if x1 - x0 > 700:
-            x1 = x0 + 660
+            edge = x0
+            for x in range(x0, x1):
+                if any(sum(px[x, y]) < 300 for y in range(0, h, 4)):
+                    edge = x
+            x1 = edge + 4
         top, bot = h, 0
         for y in range(h):
             if any(px[x, y][3] > 0 for x in range(x0, x1, 2)):
