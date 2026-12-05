@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `audio/AUDIO-01-menu.md`: done. User-delivered SUNO main menu
+  theme at `audio/music/menu-song.mp3`. Wiring in Prompt 10.
+
 - `code/08-save-settings.md`: done (commit pending, Prompt 08 save).
   Versioned saves, migration, wipe, settings, 19 headless drills.
 

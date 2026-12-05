@@ -2,9 +2,12 @@
 id: AUDIO-01-menu
 title: Main menu theme
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
+
+Delivered: `audio/music/menu-song.mp3` (SUNO, user-generated).
+Prompt 10 wires it as the menu track.
 
 Target file: `audio/music/menu.ogg`. See [_naming-and-loops.md](_naming-and-loops.md).
 

@@ -13,8 +13,9 @@ one `anim_<tag>.png` strip per tag later replaces the single
 match final paths. Audio placeholders are `.wav`; SUNO finals arrive
 as `.ogg` and the wiring switches extension in Prompt 10.
 
-`audio/music/menu-song.mp3` predates this pipeline. Verify its license
-and origin before any release, or delete it once `menu.wav` is replaced.
+`audio/music/menu-song.mp3` is the approved AUDIO-01 main menu theme,
+generated with SUNO. Prompt 10 wires it as the menu track (normalizing
+the filename to the `menu.ogg` convention on final import).
 
 ## Choice: Resources (.tres) for data
 
