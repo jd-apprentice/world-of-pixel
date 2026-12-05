@@ -2,10 +2,23 @@
 id: BRIEF-portrait-blueprint
 kind: portrait-template
 title: Portrait blueprint (proven on priest)
-version: 1.0.0
+version: 1.1.0
 status: done
 updated: 2026-12-05
 ---
+
+Standard all portraits must meet. The priest portrait is the reference.
+
+## Composition (non-negotiable)
+
+- HEAD ONLY. Tight close-up, no shoulders, no torso, no gear.
+- Left-facing side profile, face filling the frame with margin.
+- Maximum detail: eyes, nose line, mouth, ear, hair or helmet edge.
+- Plain solid background, square 1:1.
+
+v1.0.0 allowed head-and-shoulders front views. Rejected on review:
+mixed compositions are not a standard. v1.1.0 locks head-only
+left profile for all four heroes.
 
 Standard all portraits must meet. The priest portrait is the reference.
 
