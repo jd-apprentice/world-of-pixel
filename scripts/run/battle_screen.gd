@@ -24,6 +24,7 @@ func _begin() -> void:
 	if kind != "fight" and kind != "elite" and kind != "boss":
 		return
 	_arena = ArenaScene.instantiate()
+	_arena.reduced_flashes = bool(SaveManager.get_setting("reduced_flashes"))
 	add_child(_arena)
 	_spawn_party()
 	_arena.battle_finished.connect(_on_finished, CONNECT_ONE_SHOT)

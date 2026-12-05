@@ -2,7 +2,7 @@
 id: 08-save-settings
 title: Save, settings and accessibility
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

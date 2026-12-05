@@ -31,10 +31,14 @@ var last_victory: bool = false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	party = Party.default_party()
-	flow.party = party
+	_bind_flow()
+
+func _bind_flow() -> void:
 	flow.node_changed.connect(_on_node_changed)
 	flow.reward_ready.connect(_on_reward_ready)
 	flow.run_ended.connect(_on_run_ended)
+	flow.party = party
+	party.inventory = flow.inventory
 
 func has_save() -> bool:
 	return not SaveManager.load_run_snapshot().is_empty()
@@ -196,6 +200,16 @@ func _autosave() -> void:
 func _record_meta(victory: bool) -> void:
 	var meta := SaveManager.load_meta()
 	meta["runs_completed"] = int(meta.get("runs_completed", 0)) + 1
+	meta["total_gold"] = int(meta.get("total_gold", 0)) + flow.state.gold_earned
+	meta["best_node"] = maxi(int(meta.get("best_node", 0)), flow.state.node_index)
 	if victory:
 		meta["runs_won"] = int(meta.get("runs_won", 0)) + 1
 	SaveManager.save_meta(meta)
+
+func wipe_progress() -> bool:
+	var ok := SaveManager.wipe_progress()
+	party = Party.default_party()
+	flow = RunFlow.new()
+	_bind_flow()
+	show_screen(SCREEN_PREPARATION)
+	return ok

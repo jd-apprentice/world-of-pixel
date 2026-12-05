@@ -83,3 +83,12 @@ Expected: `SMOKE` PASS lines, no script errors.
 - Headless UI drills:
   `godot --headless --path . --script res://tests/test_ui.gd`
   (components, contrast, HUD bounds, modal, tooltip).
+
+## Prompt 08 checks
+
+- Hub: F6 on run root, toggle flashes, wipe with confirm.
+- Headless save drills:
+  `godot --headless --path . --script res://tests/test_save.gd`
+  (settings, defaults, migration, corrupt files, versions, wipe,
+  snapshot compatibility).
+- Save locations and formats: `docs/SAVE_FORMAT.md`.

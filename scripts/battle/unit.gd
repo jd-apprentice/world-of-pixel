@@ -28,6 +28,7 @@ var resistances: Dictionary = {}
 var taunting: bool = false
 var is_elite: bool = false
 var is_boss: bool = false
+var reduced_flashes: bool = false
 var phase: int = 1
 var splash_radius: float = 0.0
 var stats: UnitStats
@@ -331,7 +332,7 @@ func _draw() -> void:
 	var body := Color("#3b6fe0") if team == "heroes" else Color("#d64545")
 	if role == "healer":
 		body = Color("#3fd08c") if team == "heroes" else Color("#c05ad0")
-	if _hit_flash > 0.0:
+	if _hit_flash > 0.0 and not reduced_flashes:
 		body = Color.WHITE
 	draw_rect(Rect2(-10, -14, 20, 28), body)
 	draw_rect(Rect2(-10, -14, 20, 28), Color.BLACK, false, 1.0)
@@ -340,8 +341,11 @@ func _draw() -> void:
 	if is_boss and phase > 1:
 		draw_rect(Rect2(-12, -16, 24, 32), Color("#ff4d6d"), false, 2.0)
 	if state == State.CASTING:
-		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 80.0)
-		draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.4 + 0.5 * pulse), false, 2.0)
+		if reduced_flashes:
+			draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.9), false, 2.0)
+		else:
+			var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 80.0)
+			draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.4 + 0.5 * pulse), false, 2.0)
 	var facing: float = 10.0 if team == "heroes" else -10.0
 	draw_line(Vector2.ZERO, Vector2(facing, 0), Color.WHITE, 2.0)
 	var fraction: float = clampf(hp / stats.max_hp, 0.0, 1.0)

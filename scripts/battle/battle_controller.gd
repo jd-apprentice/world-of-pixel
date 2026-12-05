@@ -28,6 +28,7 @@ var running: bool = false
 var finished: bool = false
 var result_victory: bool = false
 var director: EncounterDirector = null
+var reduced_flashes: bool = false
 
 var _elapsed: float = 0.0
 
@@ -43,6 +44,7 @@ func add_unit(p_name: String, p_team: String, p_stats: UnitStats, p_position: Ve
 	var stats_copy: UnitStats = p_stats.duplicate()
 	add_child(unit)
 	unit.hero_ref = p_hero
+	unit.reduced_flashes = reduced_flashes
 	unit.setup(p_name, p_team, stats_copy, self, p_heavy, p_telegraph, p_role, p_damage_type, p_resistances)
 	unit.position = p_position
 	unit.health_changed.connect(_on_unit_health.bind(unit))
