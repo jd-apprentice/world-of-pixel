@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Art briefs: 9 filled MUSE briefs (palette + 4 hero sheets/sprites)
+  and 14 LibreSprite passes (workflow, 4 heroes, 6 enemies, boss,
+  icons, VFX). Enemy/boss/bg/UI MUSE briefs still pending.
 - `code/08-save-settings.md`: done (commit pending, Prompt 08 save).
   Versioned saves, migration, wipe, settings, 19 headless drills.
 
