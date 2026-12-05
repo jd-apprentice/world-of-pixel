@@ -1,0 +1,44 @@
+# How to run
+
+Base project, Milestone 0. Navigation shell only, no combat yet.
+
+## Requirements
+
+- Godot 4.7 (tested with 4.7.2 stable).
+- No export templates needed for editor runs.
+
+## Run from the editor
+
+1. Open the project in Godot.
+2. Press F5 (runs `res://scenes/opening/opening.tscn`), or F6 on
+   `res://scenes/run/run_root.tscn` to open the run shell directly.
+3. Use the top nav bar to switch: Preparation, Battle, Reward, Shop, Inventory.
+4. Preparation has Start Battle (stub), Battle has Simulate Win and Simulate Lose.
+
+## Run headless (validation)
+
+```sh
+godot --headless --path . --import
+godot --headless --path . res://tests/smoke_run.tscn
+```
+
+Expected: `SMOKE` PASS lines, no script errors.
+
+## Scene map
+
+- MainMenu: `res://scenes/menus/main_menu/main_menu.tscn` (template, reused).
+- Settings: `res://scenes/menus/options_menu/` (template, reused).
+- Run/Expedition host: `res://scenes/run/run_root.tscn` (new).
+- Preparation: `res://scenes/run/preparation_screen.tscn` (new stub).
+- Battle: `res://scenes/run/battle_screen.tscn` (new stub, real sim in M1).
+- Reward: `res://scenes/run/reward_screen.tscn` (new stub).
+- Shop: `res://scenes/run/shop_screen.tscn` (new stub).
+- Inventory/Character: `res://scenes/run/inventory_screen.tscn` (new stub).
+
+## Input
+
+- Confirm: `ui_accept` (Enter, Space, joypad A).
+- Cancel: `ui_cancel` (Escape, joypad Start).
+- `battle_pause` (P), `battle_speed_up` (E), `battle_speed_down` (Q),
+  `battle_speed_1/2/3` (keys 1, 2, 3).
+- Mouse: standard Control buttons, no action needed.

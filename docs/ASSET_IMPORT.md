@@ -1,0 +1,47 @@
+# Asset import guide
+
+## Choice: Resources (.tres) for data
+
+Game content (heroes, enemies, abilities, items, encounters, zones,
+rewards) is stored as custom `Resource` classes in `scripts/data/`
+with one `.tres` file per entity under `data/`.
+Reason: typed in the editor, reference-checked, cheap at runtime,
+diff friendly. JSON is reserved for external balance export later,
+never as the runtime source of truth.
+
+## Pixel art import settings (LibreSprite output)
+
+1. Export PNG with transparency plus the `.aseprite`/`.ase` source
+   next to it: `assets/<kind>/<id>/<id>.aseprite` + `<id>.png`.
+2. In Godot, select the PNG, Import tab:
+   - Compress Mode: Lossless.
+   - HDR Mode: Disabled.
+   - Filter: Nearest (project default is already nearest).
+   - Mipmaps: Disabled.
+   - Fix Alpha Border: Disabled for clean pixel edges.
+3. Snap pivots: feet on a shared baseline, same center across frames.
+4. Tag animations: idle, move, attack, hit, cast, death, victory.
+5. Sizes for the 640x360 slice: heroes 48x48 or 64x64 per frame,
+   boss 128x128, icons 32x32, status icons 16x16.
+
+## Backgrounds (MUSE output)
+
+- One zone set: background, midground, foreground layers.
+- Same palette, perspective and pixel scale across layers.
+- Keep a clean ground band where units stand and keep the center
+  free for readability. No characters, text or UI baked in.
+
+## Audio (SUNO output)
+
+- Place tracks under `audio/music/`, `audio/sfx/`, `audio/ambient/`
+  using the names from the prompt pack (menu, preparation,
+  battle_normal, battle_boss, victory, defeat).
+- Loops must be trimmed in an audio editor first. No runtime
+  dependency on SUNO. Missing files fall back to silence with
+  a console warning, never a crash.
+
+## Missing asset policy
+
+Code must use `load()` results defensively and show a colored
+placeholder rect plus label when art is absent. The M7 asset
+checker will list missing files and unexpected dimensions.
