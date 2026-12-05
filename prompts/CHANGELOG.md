@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `art/briefs/_zone-bg-run.md`: new v1.0.0. Executed background
+  prompts (back, mid, rejected front, approved front) with keying
+  and composite checks.
 - `art/briefs/_sprite-pipeline.md`: v2.0.0. Full 6-frame recipe with
   copy-paste prompt templates (sheet, strip, idle2, stride, attack,
   hurt), assembly command, frame map. Proven on the knight.
