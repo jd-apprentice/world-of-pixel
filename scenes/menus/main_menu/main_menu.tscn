@@ -17,6 +17,9 @@ credits_packed_scene = ExtResource("4_m0ubd")
 [node name="BackgroundTextureRect" parent="." index="1"]
 texture = ExtResource("6_menu")
 
+[node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" index="0"]
+text = "A dark-fantasy party auto battler"
+
 [node name="ContinueGameButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="1" unique_id=1495566523]
 unique_name_in_owner = true
 visible = false

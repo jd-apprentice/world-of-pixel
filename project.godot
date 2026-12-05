@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Game Template"
+config/name="World of Pixel"
+config/version="0.1.0"
 run/main_scene="res://scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.png"
