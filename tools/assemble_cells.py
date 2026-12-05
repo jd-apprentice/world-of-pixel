@@ -80,7 +80,7 @@ def main() -> None:
     # cells read at the same size regardless of source image scale.
     cells = []
     for fig in order:
-        s = 52.0 / fig.size[1]
+        s = 56.0 / fig.size[1]
         nw = max(1, int(fig.size[0] * s))
         if nw > 62:
             s = 62.0 / fig.size[0]
