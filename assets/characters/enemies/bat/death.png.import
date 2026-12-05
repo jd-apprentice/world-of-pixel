@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mo2b4dojtuep"
-path="res://.godot/imported/goblin.png-c5b37700f14ffbb6bf0817337f805429.ctex"
+uid="uid://d3mvebdokw52c"
+path="res://.godot/imported/death.png-114c5819a60ea50cc5af36d087dfd393.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/enemies/goblin/goblin.png"
-dest_files=["res://.godot/imported/goblin.png-c5b37700f14ffbb6bf0817337f805429.ctex"]
+source_file="res://assets/characters/enemies/bat/death.png"
+dest_files=["res://.godot/imported/death.png-114c5819a60ea50cc5af36d087dfd393.ctex"]
 
 [params]
 

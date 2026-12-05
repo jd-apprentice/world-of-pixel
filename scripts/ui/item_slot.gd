@@ -24,4 +24,7 @@ func setup(p_uid: String, definition: ItemDefinition, qty: int = 0, sold: bool =
 	modulate = Rarity.color_for(definition.rarity)
 	disabled = sold
 	add_theme_font_size_override("font_size", UiStyle.FONT_S)
+	if definition.icon != null:
+		icon = definition.icon
+		expand_icon = false
 	return self

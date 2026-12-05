@@ -52,7 +52,7 @@ func _archer_stats() -> UnitStats:
 	s.crit_chance = 0.0
 	return s
 
-func _goblin_stats() -> UnitStats:
+func _skeleton_stats() -> UnitStats:
 	var s := UnitStats.new()
 	s.max_hp = 60.0
 	s.attack = 8.0
@@ -77,7 +77,7 @@ func _cultist_stats() -> UnitStats:
 func _spawn_teams() -> void:
 	arena.add_unit("Knight", "heroes", _knight_stats(), Vector2(110, 240))
 	arena.add_unit("Archer", "heroes", _archer_stats(), Vector2(90, 254))
-	arena.add_unit("Goblin", "enemies", _goblin_stats(), Vector2(520, 240))
+	arena.add_unit("Skeleton", "enemies", _skeleton_stats(), Vector2(520, 240))
 	arena.add_unit("Cultist", "enemies", _cultist_stats(), Vector2(530, 254), true, 0.8)
 
 func _build_hud() -> void:

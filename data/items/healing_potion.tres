@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/healing_potion.png" id="2"]
 
 [resource]
 script = ExtResource("1")
+icon = ExtResource("2")
 id = "healing_potion"
 display_name = "Healing Potion"
 description = "Restores 50% HP to the whole party. Use outside battle."

@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/items/ritual_staff.png" id="2"]
 
 [resource]
 script = ExtResource("1")
+icon = ExtResource("2")
 id = "ritual_staff"
 display_name = "Ritual Staff"
 description = "Holds a warm ember. +3 attack, +10% max HP."

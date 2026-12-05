@@ -12,11 +12,12 @@ from PIL import Image
 def key_white(img):
     w, h = img.size
     px = img.load()
+    bg = px[5, 5][:3]
     near = bytearray(w * h)
     for y in range(h):
         for x in range(w):
             r, g, b, _a = px[x, y]
-            if r > 235 and g > 235 and b > 235:
+            if abs(r - bg[0]) < 32 and abs(g - bg[1]) < 32 and abs(b - bg[2]) < 32:
                 near[y * w + x] = 1
     seen = bytearray(w * h)
     queue = deque()
@@ -46,10 +47,11 @@ def _clean_enclosed(img):
     # are background, not detail. Small sparkles survive.
     w, h = img.size
     px = img.load()
+    bg = px[5, 5][:3]
     total = sum(1 for y in range(h) for x in range(w) if px[x, y][3] > 0)
     def white(p):
         r, g, b, a = p
-        return a > 0 and r > 225 and g > 225 and b > 225
+        return a > 0 and abs(r - bg[0]) < 32 and abs(g - bg[1]) < 32 and abs(b - bg[2]) < 32
     seen = bytearray(w * h)
     for sy in range(h):
         for sx in range(w):

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://iq5n62d382x2"
-path="res://.godot/imported/slinger.png-68dffb0e6610b14888369950ea2034ae.ctex"
+uid="uid://3ae16bga53nh"
+path="res://.godot/imported/idle.png-d38a23ace3638db749b2f44d7cc86e28.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/enemies/slinger/slinger.png"
-dest_files=["res://.godot/imported/slinger.png-68dffb0e6610b14888369950ea2034ae.ctex"]
+source_file="res://assets/characters/enemies/bat/idle.png"
+dest_files=["res://.godot/imported/idle.png-d38a23ace3638db749b2f44d7cc86e28.ctex"]
 
 [params]
 

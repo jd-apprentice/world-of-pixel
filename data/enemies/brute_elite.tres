@@ -15,7 +15,7 @@ move_speed = 36.0
 [resource]
 script = ExtResource("1")
 id = "brute_elite"
-display_name = "Dire Brute"
+display_name = "Severed Fang"
 role = "tank"
 is_elite = true
 base_stats = SubResource("stats")

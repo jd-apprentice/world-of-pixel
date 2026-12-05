@@ -21,6 +21,6 @@ base_stats = SubResource("stats")
 damage_type = "physical"
 ai_profile = "stay_back"
 loot_table_id = "zone1_normal"
-summon_id = "goblin"
+summon_id = "skeleton"
 summon_cooldown = 8.0
 summon_cap = 2

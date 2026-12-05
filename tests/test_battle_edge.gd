@@ -58,7 +58,7 @@ func _fizzle() -> void:
 	var arena := BattleController.new()
 	root.add_child(arena)
 	var hero: BattleUnit = arena.add_unit("Archer", "heroes", _make_stats(70.0, 9.0, 200.0), Vector2(100, 150))
-	var foe: BattleUnit = arena.add_unit("Goblin", "enemies", _make_stats(60.0, 8.0, 40.0), Vector2(300, 150))
+	var foe: BattleUnit = arena.add_unit("Skeleton", "enemies", _make_stats(60.0, 8.0, 40.0), Vector2(300, 150))
 	var shot := BattleProjectile.new()
 	root.add_child(shot)
 	shot.setup(hero.global_position, foe, 240.0, 10.0, false, hero, arena)

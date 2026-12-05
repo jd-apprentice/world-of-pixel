@@ -52,7 +52,7 @@ func _run_all() -> void:
 
 func _roles_load() -> void:
 	var roles := {}
-	for enemy_id in ["goblin", "slinger", "brute", "acolyte", "broodmother", "brute_elite", "frost_guardian"]:
+	for enemy_id in ["skeleton", "elf_hunter", "slime", "brute", "acolyte", "broodmother", "brute_elite", "frost_guardian"]:
 		var definition := EncounterDirector.load_enemy(enemy_id)
 		roles[enemy_id] = definition.role if definition != null else "missing"
 	_check("all 7 enemies load", not roles.values().has("missing"))
@@ -76,14 +76,14 @@ func _summoner_spawns() -> void:
 	var arena := _arena()
 	arena.add_unit("Knight", "heroes", _stats(500.0, 5.0, 40.0), Vector2(100, 250))
 	var mother: BattleUnit = arena.add_unit("Broodmother", "enemies", _stats(200.0, 1.0, 160.0), Vector2(480, 250), false, 0.0, "summoner")
-	mother.configure_summoner("goblin", 2.0, 2)
+	mother.configure_summoner("skeleton", 2.0, 2)
 	var before: int = arena.units.size()
 	_step(arena, 300)
 	var summons := 0
 	for unit in arena.units:
-		if is_instance_valid(unit) and unit.display_name == "Goblin":
+		if is_instance_valid(unit) and unit.display_name == "Skeleton":
 			summons += 1
-	_check("summoner spawns goblin", arena.units.size() > before and summons > 0)
+	_check("summoner spawns skeleton", arena.units.size() > before and summons > 0)
 	_check("summon cap holds", summons <= 2)
 	arena.queue_free()
 
@@ -139,8 +139,8 @@ func _death_signal() -> void:
 	var arena := _arena()
 	var deaths: Array = []
 	arena.unit_died.connect(func(unit: BattleUnit) -> void: deaths.append(unit.display_name))
-	var goblin: BattleUnit = arena.add_unit("Goblin", "enemies", _stats(10.0, 1.0, 40.0), Vector2(480, 250))
+	var goblin: BattleUnit = arena.add_unit("Skeleton", "enemies", _stats(10.0, 1.0, 40.0), Vector2(480, 250))
 	arena.start_battle()
 	goblin.take_damage(99.0)
-	_check("unit_died relays", deaths == ["Goblin"])
+	_check("unit_died relays", deaths == ["Skeleton"])
 	arena.queue_free()

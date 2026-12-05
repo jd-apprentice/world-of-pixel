@@ -32,7 +32,23 @@ Template prompts live in `_sprite-pipeline.md` v2.0.0 and
 - Portrait: cropped from the approved sheet head close-up,
   keyed at 64x64.
 
-## Archer (sheet approved, strip assembling)
+## Third-party packs (integrated, user-confirmed free licenses)
+
+- Ember Keep (skeleton, slime): `tools/pack_to_strip.py` converts
+  per-animation strips to the 6-frame contract. Picks recorded in
+  the tool calls, frame JSON in the packs.
+- Severed Fang (elite): same converter, hurt frame 1 (frame 0 is a
+  white flash in these packs).
+- DuskBorne Elf (hunter): same converter, blue attack background
+  keyed. 160x144 cells.
+- Renames: goblin to skeleton, slinger to elf_hunter, Dire Brute
+  display to Severed Fang, broodmother summons skeletons now.
+  Slime added to the wave encounter. Bat held in reserve.
+- Icons: generated 4x3 matching set instead of the pack (no fantasy
+  matches), split to 32x32, wired into every `.tres` and shown in
+  ItemSlot. Credits in `docs/THIRD_PARTY.md`.
+
+## Archer (approved, wired)
 
 - Sheet v1 (rejected): knight-anchored run redrew the knight in a
   hood. Lesson recorded: description-only for different silhouettes.

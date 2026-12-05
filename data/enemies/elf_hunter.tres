@@ -5,18 +5,18 @@
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_hp = 60.0
-attack = 8.0
-defense = 1.0
-attack_speed = 1.0
-attack_range = 40.0
-move_speed = 58.0
+max_hp = 50.0
+attack = 9.0
+defense = 0.0
+attack_speed = 0.9
+attack_range = 190.0
+move_speed = 45.0
 
 [resource]
 script = ExtResource("1")
-id = "goblin"
-display_name = "Goblin"
-role = "melee"
+id = "elf_hunter"
+display_name = "Elf Hunter"
+role = "ranged_dps"
 base_stats = SubResource("stats")
 damage_type = "physical"
 ai_profile = "chase_nearest"

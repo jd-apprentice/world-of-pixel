@@ -71,7 +71,7 @@ static func required() -> Array:
 	for hero_id in ["knight", "brawler", "archer", "priest"]:
 		needed.append(["hero sheet", unit_sheet("heroes", hero_id)])
 		needed.append(["hero portrait", portrait("heroes", hero_id)])
-	for enemy_id in ["goblin", "slinger", "brute", "acolyte", "broodmother", "brute_elite", "frost_guardian"]:
+	for enemy_id in ["skeleton", "elf_hunter", "slime", "brute", "acolyte", "broodmother", "brute_elite", "frost_guardian"]:
 		needed.append(["enemy sheet", unit_sheet("enemies", enemy_id)])
 	for layer in ["back", "mid", "front"]:
 		needed.append(["zone bg", background("zone_glacier", layer)])
