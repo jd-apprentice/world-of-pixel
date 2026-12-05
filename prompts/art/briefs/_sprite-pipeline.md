@@ -40,9 +40,14 @@ python3 tools/process_strip.py /tmp/<char>_strip.webp assets/characters/<kind>/<
 
 Flood-fills white from the edges, splits figures, applies one
 uniform scale (fits the largest figure in 60x56), bottom-anchors on
-the shared baseline, rebuilds frame 4 as a white silhouette of
-frame 1. Fixes the two classic model failures: clipped weapons and
+the shared baseline, rebuilds the last frame as a white silhouette
+of frame 1. Fixes the two classic model failures: clipped weapons and
 drifting scales.
+
+Current game contract: 6 cells per strip in order idle, idle2,
+runA, runB, attack, hit. `BattleUnit._sprite_frame()` alternates
+idle and move on a 6 Hz sim-time clock. `assemble_cells.py` builds
+the strip from mixed sources under one uniform scale.
 
 ## Step 4. Portrait
 
