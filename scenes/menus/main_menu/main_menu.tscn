@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scenes/menus/main_menu/main_menu.gd" id="2_x31ro"]
 [ext_resource type="PackedScene" path="res://scenes/windows/main_menu_options_window.tscn" id="3_0jpat"]
 [ext_resource type="PackedScene" path="res://scenes/windows/main_menu_credits_window.tscn" id="4_m0ubd"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/menu.png" id="6_menu"]
 [ext_resource type="PackedScene" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="5_627ab"]
 
 [node name="MainMenu" unique_id=869232425 instance=ExtResource("1_ub2bi")]
@@ -12,6 +13,9 @@ level_select_packed_scene = null
 confirm_new_game = true
 options_packed_scene = ExtResource("3_0jpat")
 credits_packed_scene = ExtResource("4_m0ubd")
+
+[node name="BackgroundTextureRect" parent="." index="1"]
+texture = ExtResource("6_menu")
 
 [node name="ContinueGameButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="1" unique_id=1495566523]
 unique_name_in_owner = true
