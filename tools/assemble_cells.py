@@ -37,7 +37,42 @@ def key_white(img):
         for x in range(w):
             if seen[y * w + x]:
                 px[x, y] = (0, 0, 0, 0)
+    _clean_enclosed(img)
     return img
+
+
+def _clean_enclosed(img):
+    # White pockets fully ringed by the figure (bow interiors, armpits)
+    # are background, not detail. Small sparkles survive.
+    w, h = img.size
+    px = img.load()
+    total = sum(1 for y in range(h) for x in range(w) if px[x, y][3] > 0)
+    def white(p):
+        r, g, b, a = p
+        return a > 0 and r > 225 and g > 225 and b > 225
+    seen = bytearray(w * h)
+    for sy in range(h):
+        for sx in range(w):
+            if seen[sy * w + sx] or not white(px[sx, sy]):
+                continue
+            comp, open_air = [], True
+            stack = [(sx, sy)]
+            seen[sy * w + sx] = 1
+            while stack:
+                x, y = stack.pop()
+                comp.append((x, y))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    xx, yy = x + dx, y + dy
+                    if not (0 <= xx < w and 0 <= yy < h):
+                        continue
+                    if px[xx, yy][3] == 0:
+                        open_air = False
+                    elif white(px[xx, yy]) and not seen[yy * w + xx]:
+                        seen[yy * w + xx] = 1
+                        stack.append((xx, yy))
+            if open_air and len(comp) > max(300, total * 0.01):
+                for x, y in comp:
+                    px[x, y] = (0, 0, 0, 0)
 
 
 def trim(img):
@@ -68,14 +103,22 @@ def blobs(img):
 
 
 def main() -> None:
-    strip_path, idle2_p, runb_p, attack_p, hurt_p, out = sys.argv[1:7]
-    strip = key_white(Image.open(strip_path).convert("RGBA"))
-    parts = blobs(strip)
-    figs = [trim(strip.crop((x0, 0, x1, strip.size[1]))) for x0, x1 in [parts[0], parts[1]]]
-    for p in [idle2_p, runb_p, attack_p, hurt_p]:
-        figs.append(trim(key_white(Image.open(p).convert("RGBA"))))
-    # order: idle, idle2, runA, runB, attack, hurt
-    order = [figs[0], figs[2], figs[1], figs[3], figs[4], figs[5]]
+    args = sys.argv[1:]
+    figs = []
+    if args[0] == "SINGLES":
+        for p in args[1:7]:
+            figs.append(trim(key_white(Image.open(p).convert("RGBA"))))
+        out = args[7]
+        order = figs
+    else:
+        strip_path, idle2_p, runb_p, attack_p, hurt_p, out = args[:6]
+        strip = key_white(Image.open(strip_path).convert("RGBA"))
+        parts = blobs(strip)
+        figs = [trim(strip.crop((x0, 0, x1, strip.size[1]))) for x0, x1 in [parts[0], parts[1]]]
+        for p in [idle2_p, runb_p, attack_p, hurt_p]:
+            figs.append(trim(key_white(Image.open(p).convert("RGBA"))))
+        # order: idle, idle2, runA, runB, attack, hurt
+        order = [figs[0], figs[2], figs[1], figs[3], figs[4], figs[5]]
     # height-normalize: every figure to the same 52px height so all
     # cells read at the same size regardless of source image scale.
     cells = []
