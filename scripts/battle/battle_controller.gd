@@ -143,6 +143,8 @@ func _physics_process(delta: float) -> void:
 	_check_end()
 
 func _tick_vfx() -> void:
+	if _bg_layers.is_empty() and _vfx.is_empty():
+		return
 	if _bg_layers.size() >= 2:
 		_bg_layers[1].position.x = 320.0 + sin(_elapsed * 0.3) * 4.0
 	if _bg_layers.size() >= 3:

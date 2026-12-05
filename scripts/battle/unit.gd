@@ -58,6 +58,7 @@ var _summon_cap: int = 0
 var _summon_timer: float = 0.0
 var _summons: Array[BattleUnit] = []
 var _statuses: Array[StatusEffect] = []
+var _name_w: float = 0.0
 
 ## Boss setup. phases is an Array of Dictionaries with threshold and mods.
 ## threshold is the HP fraction that triggers the next phase.
@@ -95,6 +96,7 @@ func setup(p_name: String, p_team: String, p_stats: UnitStats, p_controller: Nod
 	resistances = p_resistances
 	taunting = (role == "tank")
 	hp = stats.max_hp * (hero_ref.hp_pct if hero_ref != null else 1.0)
+	_name_w = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	_ensure_anim()
 
 func _ensure_anim() -> void:
@@ -382,22 +384,6 @@ func _tick_summon(step: float) -> void:
 		if child != null:
 			_summons.append(child)
 
-func _state_letter() -> String:
-	match state:
-		State.MOVING:
-			return "M"
-		State.ATTACKING:
-			return "A"
-		State.CASTING:
-			return "+" if role == "healer" else "C"
-		State.HIT:
-			return "H"
-		State.STUNNED:
-			return "S"
-		State.DEAD:
-			return "X"
-	return "I"
-
 func _sprite_frame() -> int:
 	var blink := int(_anim_t * 6.0) % 2
 	match state:
@@ -423,7 +409,6 @@ func _draw_bars(bar_y: float, name_y: float) -> void:
 	var fraction: float = clampf(hp / stats.max_hp, 0.0, 1.0)
 	draw_rect(Rect2(-14, bar_y, 28, 4), Color(0.1, 0.1, 0.1))
 	draw_rect(Rect2(-14, bar_y, 28.0 * fraction, 4), Color("#58d658"))
-	var name_w: float = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, name_y), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
+	draw_string(ThemeDB.fallback_font, Vector2(-_name_w / 2.0, name_y), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
 	for i in mini(_statuses.size(), 4):
 		draw_rect(Rect2(-8 + i * 6.0, bar_y - 8, 4, 4), Color("#b45cff"))

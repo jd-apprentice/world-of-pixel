@@ -172,7 +172,7 @@ func show_screen(screen_id: String) -> void:
 	current_screen = screen_id
 	EventBus.screen_requested.emit(screen_id)
 
-func _on_node_changed(kind: String) -> void:
+func _on_node_changed(_kind: String) -> void:
 	_autosave()
 	_show_current_node()
 

@@ -29,13 +29,13 @@ func _ready() -> void:
 # Settings (game specific, persisted immediately on set).
 
 func get_setting(key: String) -> Variant:
-	var data := _read_config(SETTINGS_PATH, false)
+	var data := _read_config(SETTINGS_PATH)
 	if data.is_empty():
 		return SETTINGS_DEFAULTS.get(key)
 	return data.get(key, SETTINGS_DEFAULTS.get(key))
 
 func set_setting(key: String, value: Variant) -> bool:
-	var data := _read_config(SETTINGS_PATH, false)
+	var data := _read_config(SETTINGS_PATH)
 	if data.is_empty():
 		data = SETTINGS_DEFAULTS.duplicate()
 	data[key] = value
@@ -47,7 +47,7 @@ func save_meta(data: Dictionary) -> bool:
 	return _write_atomic(META_PATH, _with_version(data))
 
 func load_meta() -> Dictionary:
-	var raw := _read_config(META_PATH, false)
+	var raw := _read_config(META_PATH)
 	if raw.is_empty():
 		return META_DEFAULTS.duplicate()
 	if int(raw.get("format_version", 0)) > FORMAT_VERSION:
@@ -64,7 +64,7 @@ func save_run_snapshot(data: Dictionary) -> bool:
 	return _write_atomic(RUN_PATH, _with_version(data))
 
 func load_run_snapshot() -> Dictionary:
-	var raw := _read_config(RUN_PATH, false)
+	var raw := _read_config(RUN_PATH)
 	if raw.is_empty():
 		return {}
 	var version := int(raw.get("format_version", 0))
@@ -110,7 +110,7 @@ func _write_atomic(path: String, data: Dictionary) -> bool:
 		return false
 	return true
 
-func _read_config(path: String, _strict: bool) -> Dictionary:
+func _read_config(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var cfg := ConfigFile.new()

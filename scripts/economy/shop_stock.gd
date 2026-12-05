@@ -12,7 +12,11 @@ func generate(pool: Array, count: int, rng: RandomNumberGenerator) -> void:
 	offers.clear()
 	rerolls = 0
 	var available := pool.duplicate()
-	available.shuffle()
+	for i in range(available.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp: Variant = available[i]
+		available[i] = available[j]
+		available[j] = tmp
 	for item_id in available.slice(0, count):
 		_add_offer(str(item_id))
 

@@ -51,4 +51,4 @@ func spawn_next(controller: Node) -> int:
 	return spawned
 
 func _slot_position(slot: int) -> Vector2:
-	return Vector2(500.0 + float(slot / 4) * 44.0, 110.0 + float(slot % 4) * 55.0)
+	return Vector2(500.0 + float(slot / 4.0) * 44.0, 110.0 + float(slot % 4) * 55.0)

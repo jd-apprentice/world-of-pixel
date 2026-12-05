@@ -34,7 +34,7 @@ func _build_nav() -> void:
 	for id in SCREENS.keys():
 		var b := Button.new()
 		b.text = str(id).capitalize()
-		b.pressed.connect(func() -> void: RunManager.show_screen(str(id)))
+		b.pressed.connect(RunManager.show_screen.bind(str(id)))
 		bar.add_child(b)
 
 func _build_content() -> void:
