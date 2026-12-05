@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RunEventDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_event_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "glacier_cache"
+title = "Frozen Cache"
+text = "A supply sled lies half-buried in the snow. The lock is frozen shut, but the runners left in a hurry."
+options = [
+	{"label": "Pry it open (gold)", "gold": 12, "heal_pct": 0.0, "xp": 0, "result": "Nails screech on ice. Coins spill across the snow."},
+	{"label": "Share rations (heal)", "gold": 0, "heal_pct": 0.25, "xp": 0, "result": "Warm food restores the party by a quarter."},
+	{"label": "Study the tracks (xp)", "gold": 0, "heal_pct": 0.0, "xp": 60, "result": "You read the ambush before it happens. The party learns."},
+]

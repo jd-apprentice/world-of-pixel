@@ -2,7 +2,7 @@
 id: 05-run-loop
 title: Roguelite run, map, waves and rewards
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

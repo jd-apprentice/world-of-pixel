@@ -10,8 +10,11 @@ const SCREENS := {
 	"roster": "res://scenes/run/roster_screen.tscn",
 	"battle": "res://scenes/run/battle_screen.tscn",
 	"reward": "res://scenes/run/reward_screen.tscn",
+	"event": "res://scenes/run/event_screen.tscn",
+	"rest": "res://scenes/run/rest_screen.tscn",
 	"shop": "res://scenes/run/shop_screen.tscn",
 	"inventory": "res://scenes/run/inventory_screen.tscn",
+	"summary": "res://scenes/run/summary_screen.tscn",
 }
 
 var _instances: Dictionary = {}

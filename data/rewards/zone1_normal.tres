@@ -9,3 +9,4 @@ gold_min = 5
 gold_max = 15
 item_ids = Array[String]([])
 hero_ids = Array[String]([])
+boon_ids = Array[String](["patch_up", "training", "war_chest"])

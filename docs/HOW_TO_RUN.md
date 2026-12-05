@@ -57,3 +57,12 @@ Expected: `SMOKE` PASS lines, no script errors.
 - Headless enemy drills:
   `godot --headless --path . --script res://tests/test_enemies.gd`
   (20 checks: roles, support, summons, elite, phases, splash, waves).
+
+## Prompt 05 checks
+
+- Full loop: F6 on `res://scenes/run/run_root.tscn`, New Run, play
+  fight, event, rest, elite, boss through reward claims.
+- Headless run drills:
+  `godot --headless --path . --script res://tests/test_run.gd`
+  (path, determinism, idempotent claims, events, rest, defeat,
+  victory, snapshot roundtrip).

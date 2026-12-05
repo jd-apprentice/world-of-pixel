@@ -2,11 +2,16 @@
 
 ## Unreleased
 
-- `code/04-enemies-bosses.md`: done (commit pending, Prompt 04
-  enemies). 5 commons, 1 elite, 2-phase boss, waves, BossBar,
-  20 headless drills.
-- `code/03-heroes-party.md`: done (commit pending, Prompt 03 heroes).
-  Roles, traits, xp, roster screen, 17 headless drills.
+- `code/05-run-loop.md`: done (commit pending, Prompt 05 run).
+  Fixed 5-node path, idempotent rewards, events, rest, continue,
+  summary, run drills.
+
+## 2026-12-05
+
+- `code/04-enemies-bosses.md`: done (`6ae348d`). 5 commons, 1 elite,
+  2-phase boss, waves, BossBar, 20 headless drills.
+- `code/03-heroes-party.md`: done (`2a9663a`). Roles, traits, xp,
+  roster screen, 17 headless drills.
 
 ## v1.0.0 - 2026-12-05
 

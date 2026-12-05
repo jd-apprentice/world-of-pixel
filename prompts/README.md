@@ -72,7 +72,7 @@ CHANGELOG entry.
 | 02 | `code/02-battle-core.md` | done | 1.0.0 |
 | 03 | `code/03-heroes-party.md` | done | 1.0.0 |
 | 04 | `code/04-enemies-bosses.md` | done | 1.0.0 |
-| 05 | `code/05-run-loop.md` | pending | 1.0.0 |
+| 05 | `code/05-run-loop.md` | done | 1.0.0 |
 | 06 | `code/06-economy-inventory.md` | pending | 1.0.0 |
 | 07 | `code/07-ui-ux.md` | pending | 1.0.0 |
 | 08 | `code/08-save-settings.md` | pending | 1.0.0 |

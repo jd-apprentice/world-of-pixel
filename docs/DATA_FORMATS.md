@@ -13,7 +13,14 @@ Resource classes in `scripts/data/`, content in `data/`.
   display_name, zone_id, composition (`{enemy_id: count}`), waves,
   difficulty_scalar, reward_table_id, arena_background.
 - `RewardTable` (`data/rewards/<id>.tres`): id, gold_min, gold_max,
-  item_ids, hero_ids. Elites and bosses point at richer tables.
+  item_ids, hero_ids, boon_ids. Elites and bosses point at richer tables.
+- `ZoneDefinition` (`data/zones/<id>.tres`): id, display_name,
+  background, encounter_ids, boss_encounter_id, music_track, nodes
+  (`[{kind, ref}]`, kinds fight|elite|event|shop|rest|boss).
+- `RunEventDefinition` (`data/events/<id>.tres`): title, text,
+  options (`[{label, gold, heal_pct, xp, result}]`).
+- `BoonDefinition` (`data/boons/<id>.tres`): display_name,
+  description, heal_pct, xp, gold_flat.
 - `TraitDefinition` (`data/traits/<id>.tres`): display_name,
   description, thresholds (`{count: mods}`).
 - `AbilityDefinition` (`data/abilities/<id>.tres`): target_kind, range,

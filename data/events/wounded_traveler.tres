@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RunEventDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_event_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wounded_traveler"
+title = "Wounded Traveler"
+text = "A scout stumbles out of the white, clutching a satchel. She offers it for a safe escort to the gate."
+options = [
+	{"label": "Escort her (xp)", "gold": 0, "heal_pct": 0.0, "xp": 80, "result": "Her warnings about the ice teach the party a hard lesson."},
+	{"label": "Take the satchel (gold)", "gold": 18, "heal_pct": 0.0, "xp": 0, "result": "You leave her the rations and keep the coins."},
+	{"label": "Bind her wounds (heal)", "gold": 0, "heal_pct": 0.4, "xp": 0, "result": "She shares her fire salve before moving on."},
+]

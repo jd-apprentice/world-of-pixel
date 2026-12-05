@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ZoneDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/zone_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zone_glacier"
+display_name = "Glacier Gate"
+encounter_ids = Array[String](["zone1_node1", "zone1_waves", "zone1_elite"])
+boss_encounter_id = "zone1_boss"
+nodes = [
+	{"kind": "fight", "ref": "zone1_node1"},
+	{"kind": "event", "ref": "glacier_cache"},
+	{"kind": "rest", "ref": ""},
+	{"kind": "elite", "ref": "zone1_elite"},
+	{"kind": "boss", "ref": "zone1_boss"},
+]

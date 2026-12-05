@@ -1,46 +1,145 @@
 extends Node
 
-## Placeholder run state for Milestone 0. No combat rules here.
-## Holds navigation state and stub party data so screens can be tested.
-## Real party, gold, inventory and seed logic arrives in M2/M4.
+## Run host. Owns the Party and a RunFlow, maps flow events to screens,
+## autosaves snapshots, records meta on run end. No combat rules here.
 
 const SCREEN_PREPARATION := "preparation"
+const SCREEN_ROSTER := "roster"
 const SCREEN_BATTLE := "battle"
 const SCREEN_REWARD := "reward"
+const SCREEN_EVENT := "event"
+const SCREEN_REST := "rest"
 const SCREEN_SHOP := "shop"
 const SCREEN_INVENTORY := "inventory"
-const SCREEN_ROSTER := "roster"
+const SCREEN_SUMMARY := "summary"
 
-var current_screen: String = SCREEN_PREPARATION
-var current_encounter_id: String = ""
+const KIND_SCREENS := {
+	"fight": SCREEN_BATTLE,
+	"elite": SCREEN_BATTLE,
+	"boss": SCREEN_BATTLE,
+	"event": SCREEN_EVENT,
+	"shop": SCREEN_SHOP,
+	"rest": SCREEN_REST,
+}
+
 var party: Party
-var gold: int = 0
-var node_index: int = 0
+var flow := RunFlow.new()
+var current_encounter_id: String = ""
+var current_screen: String = SCREEN_PREPARATION
+var last_victory: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	party = Party.default_party()
+	flow.party = party
+	flow.node_changed.connect(_on_node_changed)
+	flow.reward_ready.connect(_on_reward_ready)
+	flow.run_ended.connect(_on_run_ended)
 
-func start_run() -> void:
-	node_index = 0
-	gold = 0
-	current_encounter_id = ""
+func has_save() -> bool:
+	return not SaveManager.load_run_snapshot().is_empty()
+
+func start_run(seed_value: int = 0) -> bool:
+	if seed_value == 0:
+		seed_value = randi()
+	party = Party.default_party()
+	if not flow.start_new("zone_glacier", seed_value):
+		return false
+	flow.party = party
+	_autosave()
 	show_screen(SCREEN_PREPARATION)
-	EventBus.run_started.emit("stub_run")
+	EventBus.run_started.emit("run_%d" % seed_value)
+	return true
+
+func continue_run() -> bool:
+	var data := SaveManager.load_run_snapshot()
+	if not flow.load_snapshot(data):
+		return false
+	party = flow.party
+	_autosave()
+	_show_current_node()
+	EventBus.run_started.emit("run_continued")
+	return true
+
+func begin_current_battle() -> void:
+	current_encounter_id = flow.current_ref()
+	EventBus.battle_requested.emit(current_encounter_id)
+	show_screen(SCREEN_BATTLE)
+
+func report_battle_result(victory: bool) -> void:
+	last_victory = victory
+	party = flow.party
+	flow.report_battle(victory)
+	if victory:
+		_autosave()
+
+func claim_reward(boon_id: String) -> Dictionary:
+	var result: Dictionary = flow.claim_reward(boon_id)
+	party = flow.party
+	if bool(result.get("ok", false)):
+		_autosave()
+		EventBus.reward_claimed.emit("reward_taken")
+	return result
+
+func choose_event_option(index: int) -> Dictionary:
+	var result: Dictionary = flow.choose_event_option(index)
+	party = flow.party
+	_autosave()
+	return result
+
+func finish_event() -> void:
+	flow.finish_event()
+	party = flow.party
+	_autosave()
+
+func apply_rest(index: int) -> Dictionary:
+	var result: Dictionary = flow.apply_rest(index)
+	party = flow.party
+	_autosave()
+	return result
+
+func finish_rest() -> void:
+	flow.finish_rest()
+	party = flow.party
+	_autosave()
+
+func leave_shop() -> void:
+	flow.leave_shop()
+	_autosave()
+	_show_current_node()
 
 func show_screen(screen_id: String) -> void:
 	current_screen = screen_id
 	EventBus.screen_requested.emit(screen_id)
 
-func request_battle(encounter_id: String) -> void:
-	current_encounter_id = encounter_id
-	EventBus.battle_requested.emit(encounter_id)
-	show_screen(SCREEN_BATTLE)
+func _on_node_changed(kind: String) -> void:
+	_autosave()
+	_show_current_node()
 
-func report_battle_result(victory: bool) -> void:
-	EventBus.battle_finished.emit(victory)
-	if victory:
-		node_index += 1
-		show_screen(SCREEN_REWARD)
+func _on_reward_ready(_info: Dictionary) -> void:
+	_autosave()
+	show_screen(SCREEN_REWARD)
+
+func _on_run_ended(victory: bool) -> void:
+	_record_meta(victory)
+	show_screen(SCREEN_SUMMARY)
+
+func _show_current_node() -> void:
+	var kind := flow.current_kind()
+	if KIND_SCREENS.has(kind):
+		if str(KIND_SCREENS[kind]) == SCREEN_BATTLE:
+			begin_current_battle()
+		else:
+			show_screen(str(KIND_SCREENS[kind]))
 	else:
-		EventBus.run_failed.emit()
+		show_screen(SCREEN_PREPARATION)
+
+func _autosave() -> void:
+	SaveManager.save_run_snapshot(flow.snapshot())
+
+func _record_meta(victory: bool) -> void:
+	var meta := SaveManager.load_meta()
+	meta["runs_completed"] = int(meta.get("runs_completed", 0)) + 1
+	if victory:
+		meta["runs_won"] = int(meta.get("runs_won", 0)) + 1
+	SaveManager.save_meta(meta)
