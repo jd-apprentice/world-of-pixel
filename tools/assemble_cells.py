@@ -68,28 +68,25 @@ def blobs(img):
 
 
 def main() -> None:
-    strip_path, idle2_p, runb_p, attack_p, out = sys.argv[1:6]
+    strip_path, idle2_p, runb_p, attack_p, hurt_p, out = sys.argv[1:7]
     strip = key_white(Image.open(strip_path).convert("RGBA"))
     parts = blobs(strip)
     figs = [trim(strip.crop((x0, 0, x1, strip.size[1]))) for x0, x1 in [parts[0], parts[1]]]
-    for p in [idle2_p, runb_p, attack_p]:
+    for p in [idle2_p, runb_p, attack_p, hurt_p]:
         figs.append(trim(key_white(Image.open(p).convert("RGBA"))))
-    order = [figs[0], figs[2], figs[1], figs[3], figs[4]]
-    max_h = max(f.size[1] for f in order)
-    max_w = max(f.size[0] for f in order)
-    scale = min(56.0 / max_h, 60.0 / max_w)
-    print("uniform scale:", scale, "max:", max_w, max_h)
+    # order: idle, idle2, runA, runB, attack, hurt
+    order = [figs[0], figs[2], figs[1], figs[3], figs[4], figs[5]]
+    # height-normalize: every figure to the same 52px height so all
+    # cells read at the same size regardless of source image scale.
     cells = []
     for fig in order:
-        nw, nh = max(1, int(fig.size[0] * scale)), max(1, int(fig.size[1] * scale))
-        cells.append(fig.resize((nw, nh), Image.LANCZOS))
-    white = cells[0].copy()
-    wp = white.load()
-    for y in range(white.size[1]):
-        for x in range(white.size[0]):
-            if wp[x, y][3] > 0:
-                wp[x, y] = (255, 255, 255, wp[x, y][3])
-    cells.append(white)
+        s = 52.0 / fig.size[1]
+        nw = max(1, int(fig.size[0] * s))
+        if nw > 62:
+            s = 62.0 / fig.size[0]
+            nw = 62
+        cells.append(fig.resize((nw, max(1, int(fig.size[1] * s))), Image.LANCZOS))
+    print("widths:", [c.size[0] for c in cells])
     sheet = Image.new("RGBA", (64 * 6, 64), (0, 0, 0, 0))
     for i, cell in enumerate(cells):
         sheet.paste(cell, (i * 64 + (64 - cell.size[0]) // 2, 64 - 4 - cell.size[1]), cell)

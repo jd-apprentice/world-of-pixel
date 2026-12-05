@@ -378,7 +378,11 @@ func _draw() -> void:
 func _draw_sprite_unit() -> void:
 	var frame := _sprite_frame()
 	var flip := -1.0 if team == "enemies" else 1.0
-	var tint := Color(0.35, 0.35, 0.35, 1.0) if state == State.DEAD else Color.WHITE
+	var tint := Color.WHITE
+	if state == State.DEAD:
+		tint = Color(0.35, 0.35, 0.35, 1.0)
+	elif _hit_flash > 0.0 and not reduced_flashes:
+		tint = Color(2.5, 2.5, 2.5, 1.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(flip, 1.0))
 	draw_texture_rect_region(sprite_sheet, Rect2(-32, -32, 64, 64), Rect2(frame * 64, 0, 64, 64), tint)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
