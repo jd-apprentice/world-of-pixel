@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "godot": {
+        "type": "local",
+        "command": [
+          "node",
+          "/home/dyallo/.config/opencode/vendor/godot-skills/mcp-bridge/godot-mcp-server/dist/index.js"
+        ]
+      }
+    }
+  }
+}
