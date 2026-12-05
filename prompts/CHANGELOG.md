@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `art/briefs/_sprite-pipeline.md`: v2.0.0. Full 6-frame recipe with
+  copy-paste prompt templates (sheet, strip, idle2, stride, attack,
+  hurt), assembly command, frame map. Proven on the knight.
+
 - `art/briefs/_sprite-pipeline.md`: new v1.0.0. Sheet to strip
   pipeline proven on the knight (generate, process, portrait).
 - `art/briefs/knight-sprite-v2.md`: new. Adapts the user 12-frame
