@@ -2,7 +2,7 @@
 id: 07-ui-ux
 title: Full UI/UX
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

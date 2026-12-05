@@ -38,10 +38,10 @@ func _build() -> void:
 		var boon := _load_boon(str(boon_id))
 		if boon == null:
 			continue
-		var button := Button.new()
-		button.text = "%s: %s" % [boon.display_name, boon.description]
-		button.pressed.connect(_on_claim.bind(str(boon_id)))
-		_buttons.add_child(button)
+		var card := RewardCard.new()
+		_buttons.add_child(card)
+		card.setup(int(pending["gold"]), boon)
+		card.chosen.connect(_on_claim)
 
 func _on_claim(boon_id: String) -> void:
 	var result: Dictionary = RunManager.claim_reward(boon_id)

@@ -7,18 +7,9 @@ extends Control
 const ArenaScene: PackedScene = preload("res://scenes/battle/battle_arena.tscn")
 
 var _arena: BattleController = null
-var _status: Label
+var _hud: BattleHud = null
 
 func _ready() -> void:
-	var title := Label.new()
-	title.text = "BATTLE"
-	title.add_theme_font_size_override("font_size", 16)
-	title.position = Vector2(8, 44)
-	add_child(title)
-	_status = Label.new()
-	_status.add_theme_font_size_override("font_size", 13)
-	_status.position = Vector2(8, 300)
-	add_child(_status)
 	visibility_changed.connect(_on_visibility)
 
 func _on_visibility() -> void:
@@ -37,7 +28,9 @@ func _begin() -> void:
 	_spawn_party()
 	_arena.battle_finished.connect(_on_finished, CONNECT_ONE_SHOT)
 	_arena.start_encounter(RunManager.flow.current_ref())
-	_status.text = "Wave battle: %s" % RunManager.flow.current_ref()
+	_hud = BattleHud.new()
+	add_child(_hud)
+	_hud.setup(_arena, RunManager.flow.current_ref())
 	_arena.start_battle()
 
 func _spawn_party() -> void:
@@ -52,10 +45,12 @@ func _spawn_party() -> void:
 		index += 1
 
 func _clear() -> void:
+	if is_instance_valid(_hud):
+		_hud.queue_free()
+	_hud = null
 	if is_instance_valid(_arena):
 		_arena.queue_free()
 	_arena = null
 
 func _on_finished(victory: bool) -> void:
-	_status.text = "RESULT: %s" % ("VICTORY" if victory else "DEFEAT")
 	RunManager.report_battle_result(victory)

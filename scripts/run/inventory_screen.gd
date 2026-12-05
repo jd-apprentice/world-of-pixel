@@ -107,24 +107,26 @@ func _show_equipment(hero: HeroInstance) -> void:
 		var definition := Inventory.load_definition(str(entry["item_id"]))
 		if definition == null:
 			continue
-		var button := Button.new()
-		button.text = "%s%s [%s]%s" % [definition.display_name, " [L]" if bool(entry.get("locked", false)) else "", definition.slot, " *" if uid == _selected_uid else ""]
-		button.modulate = Rarity.color_for(definition.rarity)
-		button.tooltip_text = definition.description
-		button.pressed.connect(_on_select_item.bind(uid, ""))
-		_items.add_child(button)
+		var slot := ItemSlot.new()
+		_items.add_child(slot)
+		slot.setup(uid, definition)
+		if bool(entry.get("locked", false)):
+			slot.text += " [L]"
+		if uid == _selected_uid:
+			slot.text += " *"
+		slot.picked.connect(_on_select_item.bind(""))
 
 func _show_stacks() -> void:
 	for item_id in _inventory().stacks.keys():
 		var definition := Inventory.load_definition(str(item_id))
 		if definition == null:
 			continue
-		var button := Button.new()
-		button.text = "%s x%d%s" % [definition.display_name, _inventory().stack_qty(str(item_id)), " *" if str(item_id) == _selected_stack else ""]
-		button.modulate = Rarity.color_for(definition.rarity)
-		button.tooltip_text = definition.description
-		button.pressed.connect(_on_select_item.bind("", str(item_id)))
-		_items.add_child(button)
+		var slot := ItemSlot.new()
+		_items.add_child(slot)
+		slot.setup("", definition, _inventory().stack_qty(str(item_id)))
+		if str(item_id) == _selected_stack:
+			slot.text += " *"
+		slot.picked.connect(_on_select_item.bind(str(item_id)))
 
 func _show_detail() -> void:
 	if not _selected_uid.is_empty():
@@ -213,6 +215,9 @@ func _on_sell() -> void:
 func _on_discard() -> void:
 	if _selected_uid.is_empty() or not _selected_stack.is_empty():
 		return
+	Modal.ask(self, "Discard item?", "This cannot be undone.", _do_discard)
+
+func _do_discard() -> void:
 	var result: Dictionary = RunManager.inv_discard(_selected_uid)
 	_status.text = "Discarded." if bool(result.get("ok", false)) else "Cannot discard: %s." % str(result.get("reason", "?"))
 	_selected_uid = ""

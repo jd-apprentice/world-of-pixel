@@ -2,17 +2,15 @@
 
 ## Unreleased
 
-- `code/06-economy-inventory.md`: done (commit pending, Prompt 06
-  economy). 12 items, shop with reroll, inventory rules, equipment
-  stats, relics, 39 headless drills.
+- `code/07-ui-ux.md`: done (commit pending, Prompt 07 UI).
+  Component library, battle HUD, guidelines, 24 headless drills.
 
 ## 2026-12-05
 
+- `code/06-economy-inventory.md`: done (`ea2ce34`). 12 items, shop
+  with reroll, inventory rules, equipment stats, relics, 39 drills.
 - `code/05-run-loop.md`: done (`839a5fc`). Fixed 5-node path,
   idempotent rewards, events, rest, continue, summary.
-
-## 2026-12-05
-
 - `code/04-enemies-bosses.md`: done (`6ae348d`). 5 commons, 1 elite,
   2-phase boss, waves, BossBar, 20 headless drills.
 - `code/03-heroes-party.md`: done (`2a9663a`). Roles, traits, xp,

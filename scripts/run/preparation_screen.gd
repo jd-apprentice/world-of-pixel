@@ -24,7 +24,7 @@ func _build() -> void:
 	_info.add_theme_font_size_override("font_size", 14)
 	_info.position = Vector2(8, 90)
 	add_child(_info)
-	_add_button("New Run", Vector2(8, 200), func() -> void: RunManager.start_run())
+	_add_button("New Run", Vector2(8, 200), _on_new_run)
 	_add_button("Continue", Vector2(248, 200), func() -> void: RunManager.continue_run())
 	_add_button("To Battle Node", Vector2(8, 250), func() -> void: RunManager.show_screen(RunManager.SCREEN_BATTLE))
 	_add_button("Roster", Vector2(248, 250), func() -> void: RunManager.show_screen(RunManager.SCREEN_ROSTER))
@@ -37,7 +37,11 @@ func _add_button(text: String, pos: Vector2, action: Callable) -> void:
 	button.custom_minimum_size = Vector2(220, 40)
 	button.position = pos
 	button.pressed.connect(action)
+	UiStyle.apply_button(button)
 	add_child(button)
+
+func _on_new_run() -> void:
+	Modal.ask(self, "Start new run?", "Current expedition progress is replaced.", func() -> void: RunManager.start_run())
 
 func _refresh() -> void:
 	var state: RunState = RunManager.flow.state

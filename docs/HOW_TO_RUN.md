@@ -75,3 +75,11 @@ Expected: `SMOKE` PASS lines, no script errors.
   `godot --headless --path . --script res://tests/test_shop.gd`
   (pool, buy, reroll, equip rules, caps, locks, consumables,
   relics, persistence).
+
+## Prompt 07 checks
+
+- Battle HUD: F6 on `res://tests/test_encounter.tscn` (unit cards,
+  cooldown slots, boss bar, pause and speed).
+- Headless UI drills:
+  `godot --headless --path . --script res://tests/test_ui.gd`
+  (components, contrast, HUD bounds, modal, tooltip).

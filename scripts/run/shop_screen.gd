@@ -4,19 +4,19 @@ extends Control
 ## Real shop. Offers generate per visit, reroll costs rise, sold stays
 ## sold. Leaving advances the run. Fund checks happen in RunFlow.
 
-var _gold: Label
+var _gold: CurrencyDisplay
 var _offers: VBoxContainer
 var _status: Label
 
 func _ready() -> void:
 	var title := Label.new()
 	title.text = "SHOP: Glacier Peddler"
-	title.add_theme_font_size_override("font_size", 16)
+	title.add_theme_font_size_override("font_size", UiStyle.FONT_L)
+	title.add_theme_color_override("font_color", UiStyle.TEXT)
 	title.position = Vector2(8, 44)
 	add_child(title)
-	_gold = Label.new()
-	_gold.add_theme_font_size_override("font_size", 14)
-	_gold.position = Vector2(8, 72)
+	_gold = CurrencyDisplay.new()
+	_gold.position = Vector2(8, 74)
 	add_child(_gold)
 	_offers = VBoxContainer.new()
 	_offers.position = Vector2(8, 100)
@@ -47,7 +47,7 @@ func _on_visibility() -> void:
 func _rebuild() -> void:
 	for child in _offers.get_children():
 		child.queue_free()
-	_gold.text = "Gold: %d" % RunManager.flow.state.gold
+	_gold.refresh(RunManager.flow.state.gold)
 	for offer in RunManager.flow.stock.offers:
 		_offers.add_child(_offer_button(offer))
 
