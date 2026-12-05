@@ -7,6 +7,7 @@ extends Control
 
 const SCREENS := {
 	"preparation": "res://scenes/run/preparation_screen.tscn",
+	"roster": "res://scenes/run/roster_screen.tscn",
 	"battle": "res://scenes/run/battle_screen.tscn",
 	"reward": "res://scenes/run/reward_screen.tscn",
 	"shop": "res://scenes/run/shop_screen.tscn",

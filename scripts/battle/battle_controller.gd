@@ -35,11 +35,12 @@ func log_debug(message: String) -> void:
 	if debug_log_enabled:
 		print("[BATTLE] %s" % message)
 
-func add_unit(p_name: String, p_team: String, p_stats: UnitStats, p_position: Vector2, p_heavy: bool = false, p_telegraph: float = 0.0) -> BattleUnit:
+func add_unit(p_name: String, p_team: String, p_stats: UnitStats, p_position: Vector2, p_heavy: bool = false, p_telegraph: float = 0.0, p_role: String = "melee_dps", p_damage_type: String = "physical", p_resistances: Dictionary = {}, p_hero: HeroInstance = null) -> BattleUnit:
 	var unit: BattleUnit = UnitScene.instantiate()
 	var stats_copy: UnitStats = p_stats.duplicate()
 	add_child(unit)
-	unit.setup(p_name, p_team, stats_copy, self, p_heavy, p_telegraph)
+	unit.hero_ref = p_hero
+	unit.setup(p_name, p_team, stats_copy, self, p_heavy, p_telegraph, p_role, p_damage_type, p_resistances)
 	unit.position = p_position
 	unit.health_changed.connect(_on_unit_health.bind(unit))
 	unit.damage_received.connect(_on_unit_damaged.bind(unit))
@@ -62,8 +63,26 @@ func spawn_projectile(source: BattleUnit, target: BattleUnit) -> void:
 	var roll: Dictionary = DamageResolver.compute(source.stats.attack, target.stats.defense, source.stats.crit_chance, source.stats.crit_damage)
 	var shot: BattleProjectile = ProjectileScene.instantiate()
 	add_child(shot)
-	shot.setup(source.global_position, target, 240.0, float(roll["amount"]), bool(roll["is_crit"]), source, self)
+	shot.setup(source.global_position, target, 240.0, float(roll["amount"]), bool(roll["is_crit"]), source, self, source.damage_type)
 	log_debug("%s fires at %s (%.1f)" % [source.display_name, target.display_name, float(roll["amount"])])
+
+## Most injured ally below full HP inside the seeker's range. Used by healers.
+func find_heal_target(seeker: BattleUnit) -> BattleUnit:
+	var best: BattleUnit = null
+	var best_fraction := 1.0
+	for unit in units:
+		if unit == seeker or not is_instance_valid(unit):
+			continue
+		if not unit.is_alive_unit() or unit.team != seeker.team:
+			continue
+		var fraction: float = unit.hp / unit.stats.max_hp
+		if fraction >= best_fraction:
+			continue
+		if seeker.global_position.distance_to(unit.global_position) > seeker.stats.attack_range:
+			continue
+		best_fraction = fraction
+		best = unit
+	return best
 
 func start_battle() -> void:
 	if running:
@@ -129,8 +148,15 @@ func _finish(victory: bool) -> void:
 		return
 	finished = true
 	result_victory = victory
+	_write_back_hp()
 	log_debug("battle finished victory=%s" % str(victory))
 	battle_finished.emit(victory)
+
+## Wounded persistence: surviving HP fractions return to the HeroInstance.
+func _write_back_hp() -> void:
+	for unit in units:
+		if is_instance_valid(unit) and unit.hero_ref != null:
+			unit.hero_ref.hp_pct = clampf(unit.hp / unit.stats.max_hp, 0.0, 1.0)
 
 func _on_unit_health(hp: float, max_hp: float, unit: BattleUnit) -> void:
 	health_changed.emit(unit, hp, max_hp)

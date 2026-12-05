@@ -1,5 +1,10 @@
 # Prompt library changelog
 
+## Unreleased
+
+- `code/03-heroes-party.md`: done (commit pending, Prompt 03 heroes).
+  Roles, traits, xp, roster screen, 17 headless drills.
+
 ## v1.0.0 - 2026-12-05
 
 Initial extraction from `PROMPT_PACK_AUTO_BATTLER_GODOT.md`.

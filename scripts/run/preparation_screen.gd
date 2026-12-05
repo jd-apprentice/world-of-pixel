@@ -38,6 +38,14 @@ func _build() -> void:
 	shop.pressed.connect(func() -> void: RunManager.show_screen(RunManager.SCREEN_SHOP))
 	add_child(shop)
 
+	var roster := Button.new()
+	roster.text = "Open Roster"
+	roster.set_anchors_preset(Control.PRESET_CENTER)
+	roster.position += Vector2(0, 60)
+	roster.custom_minimum_size = Vector2(220, 40)
+	roster.pressed.connect(func() -> void: RunManager.show_screen(RunManager.SCREEN_ROSTER))
+	add_child(roster)
+
 func _on_start_pressed() -> void:
 	EventBus.preparation_done.emit()
 	RunManager.request_battle("zone1_node1")

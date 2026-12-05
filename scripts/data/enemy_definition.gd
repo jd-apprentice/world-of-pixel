@@ -11,6 +11,7 @@ extends Resource
 @export var sprite_frames: SpriteFrames
 @export var base_stats: UnitStats
 @export var damage_type: String = "physical"
+@export var resistances: Dictionary = {}
 @export var ai_profile: String = "chase_nearest"
 @export var ability_ids: Array[String] = []
 @export var loot_table_id: String = ""

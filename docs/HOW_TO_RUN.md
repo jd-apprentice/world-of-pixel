@@ -42,3 +42,10 @@ Expected: `SMOKE` PASS lines, no script errors.
 - `battle_pause` (P), `battle_speed_up` (E), `battle_speed_down` (Q),
   `battle_speed_1/2/3` (keys 1, 2, 3).
 - Mouse: standard Control buttons, no action needed.
+
+## Prompt 03 checks
+
+- Roster: F6 on `res://scenes/run/run_root.tscn`, open Roster.
+- Headless role drills:
+  `godot --headless --path . --script res://tests/test_party.gd`
+  (17 checks: synergies, xp, healer, taunt, kite, carryover, resists).

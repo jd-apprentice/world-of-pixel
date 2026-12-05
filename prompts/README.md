@@ -15,13 +15,13 @@ prompts/
   README.md            # this file: policy and index
   CHANGELOG.md         # version history of the library
   code/                # programming prompts, run in numeric order
-    00-tech-director.md ... 12-build-release.md
+	00-tech-director.md ... 12-build-release.md
   art/                 # LibreSprite and MUSE prompts
-    _guia-visual-global.md  # shared style prefix, read first
-    ART-01-...md ... BG-...md, UI-...md
+	_guia-visual-global.md  # shared style prefix, read first
+	ART-01-...md ... BG-...md, UI-...md
   audio/               # SUNO prompts
-    _naming-and-loops.md    # file naming and loop rules
-    AUDIO-01-...md ...
+	_naming-and-loops.md    # file naming and loop rules
+	AUDIO-01-...md ...
   meta/                # session prompt, slice scope, checklist, decisions
 ```
 
@@ -70,7 +70,7 @@ CHANGELOG entry.
 | 00 | `code/00-tech-director.md` | done | 1.0.0 |
 | 01 | `code/01-project-base.md` | done | 1.0.0 |
 | 02 | `code/02-battle-core.md` | done | 1.0.0 |
-| 03 | `code/03-heroes-party.md` | pending | 1.0.0 |
+| 03 | `code/03-heroes-party.md` | done | 1.0.0 |
 | 04 | `code/04-enemies-bosses.md` | pending | 1.0.0 |
 | 05 | `code/05-run-loop.md` | pending | 1.0.0 |
 | 06 | `code/06-economy-inventory.md` | pending | 1.0.0 |

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HeroDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/hero_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 65.0
+attack = 7.0
+defense = 1.0
+attack_speed = 1.0
+attack_range = 170.0
+move_speed = 48.0
+
+[resource]
+script = ExtResource("1")
+id = "priest"
+display_name = "Priest"
+lore_short = "Keeper of the last warm flame."
+class_id = "priest"
+role = "healer"
+rarity = "common"
+base_stats = SubResource("stats")
+damage_type = "holy"
+ability_ids = Array[String]([])
+trait_ids = Array[String](["faith", "oathbound"])

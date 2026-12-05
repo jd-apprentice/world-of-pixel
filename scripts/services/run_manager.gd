@@ -9,15 +9,17 @@ const SCREEN_BATTLE := "battle"
 const SCREEN_REWARD := "reward"
 const SCREEN_SHOP := "shop"
 const SCREEN_INVENTORY := "inventory"
+const SCREEN_ROSTER := "roster"
 
 var current_screen: String = SCREEN_PREPARATION
 var current_encounter_id: String = ""
-var party_ids: Array[String] = ["knight", "archer", "priest", "brawler"]
+var party: Party
 var gold: int = 0
 var node_index: int = 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	party = Party.default_party()
 
 func start_run() -> void:
 	node_index = 0

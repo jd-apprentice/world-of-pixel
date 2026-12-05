@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TraitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/trait_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "oathbound"
+display_name = "Oathbound"
+description = "The sworn party. Grows stronger together at 2 and 4 holders."
+thresholds = {2: {"attack_pct": 0.05}, 4: {"attack_pct": 0.12, "max_hp_pct": 0.10}}

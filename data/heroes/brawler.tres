@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HeroDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/hero_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 95.0
+attack = 14.0
+defense = 2.0
+attack_speed = 1.1
+attack_range = 40.0
+move_speed = 60.0
+
+[resource]
+script = ExtResource("1")
+id = "brawler"
+display_name = "Brawler"
+lore_short = "Pit fighter who never learned to back down."
+class_id = "brawler"
+role = "melee_dps"
+rarity = "common"
+base_stats = SubResource("stats")
+damage_type = "physical"
+ability_ids = Array[String]([])
+trait_ids = Array[String](["vanguard", "oathbound"])

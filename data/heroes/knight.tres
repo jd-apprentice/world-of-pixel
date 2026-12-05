@@ -5,19 +5,22 @@
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
-max_hp = 120.0
-attack = 12.0
-defense = 4.0
-attack_speed = 1.0
-attack_range = 40.0
-move_speed = 40.0
+max_hp = 130.0
+attack = 11.0
+defense = 5.0
+attack_speed = 0.9
+attack_range = 44.0
+move_speed = 50.0
 
 [resource]
 script = ExtResource("1")
 id = "knight"
-display_name = "Knight (stub)"
+display_name = "Knight"
+lore_short = "Oathbound shield of the glacier gate."
+class_id = "knight"
 role = "tank"
 rarity = "common"
 base_stats = SubResource("stats")
+damage_type = "physical"
 ability_ids = Array[String]([])
-trait_ids = Array[String]([])
+trait_ids = Array[String](["vanguard", "oathbound"])
