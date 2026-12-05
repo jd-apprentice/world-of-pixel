@@ -44,6 +44,8 @@ func _physics_process(delta: float) -> void:
 	if to.length() <= 8.0:
 		var final: float = DamageResolver.apply_resistance(damage, damage_type, target.resistances)
 		target.take_damage(final, is_crit, source)
+		if controller != null and controller.has_method("spawn_vfx"):
+			controller.spawn_vfx("impact", target.global_position + Vector2(0, -20))
 		_despawn("hit")
 		return
 	global_position += to.normalized() * speed * step

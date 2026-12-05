@@ -76,7 +76,7 @@ CHANGELOG entry.
 | 06 | `code/06-economy-inventory.md` | done | 1.0.0 |
 | 07 | `code/07-ui-ux.md` | done | 1.0.0 |
 | 08 | `code/08-save-settings.md` | done | 1.0.0 |
-| 09 | `code/09-art-integration.md` | pending | 1.0.0 |
+| 09 | `code/09-art-integration.md` | done | 1.0.0 |
 | 10 | `code/10-audio-integration.md` | pending | 1.0.0 |
 | 11 | `code/11-qa-balance.md` | pending | 1.0.0 |
 | 12 | `code/12-build-release.md` | pending | 1.0.0 |

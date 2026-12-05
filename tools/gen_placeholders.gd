@@ -114,22 +114,23 @@ func _eyes(img: Image, fx: int, dir: int, elite: bool) -> void:
 	_px(img, cx + 1 + dir, 24, c)
 
 func _unit(variant: Dictionary) -> void:
-	var strip := _img(256, 64)
+	var strip := _img(384, 64)
 	var facing: int = variant.get("facing", 1)
-	for f in range(4):
+	var order := [0, 0, 1, 1, 2, 3]
+	for f in range(6):
 		var ox := 0
-		if f == 1:
+		if f in [1, 3]:
 			ox = facing
 		var tmp := _img(64, 64)
 		_humanoid(tmp, 0, variant["body"], variant["trim"], variant["weapon"], facing, bool(variant.get("elite", false)))
-		if f == 2 and str(variant["weapon"]) == "sword":
+		if f == 4 and str(variant["weapon"]) == "sword":
 			_line(tmp, 32 + facing * 10, 40, 32 + facing * 26, 30, BONE)
 		for y in range(64):
 			for x in range(64):
 				var c := tmp.get_pixel(x, y)
 				if c.a > 0.0:
 					strip.set_pixel(f * 64 + x + (ox if y > 30 else 0), y, c)
-		if f == 3:
+		if f == 5:
 			_white_out(strip, f * 64, 64)
 	_save(strip, str(variant["path"]))
 

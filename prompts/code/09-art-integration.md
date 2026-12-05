@@ -2,7 +2,7 @@
 id: 09-art-integration
 title: Sprite, background and VFX integration
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

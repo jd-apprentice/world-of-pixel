@@ -44,6 +44,8 @@ var controller: Node = null
 
 var _cooldown: float = 0.0
 var _anim_t: float = 0.0
+var _anim: AnimatedSprite2D = null
+var _anim_name: String = ""
 var _telegraph_left: float = 0.0
 var _hit_flash: float = 0.0
 var _stun_left: float = 0.0
@@ -93,9 +95,75 @@ func setup(p_name: String, p_team: String, p_stats: UnitStats, p_controller: Nod
 	resistances = p_resistances
 	taunting = (role == "tank")
 	hp = stats.max_hp * (hero_ref.hp_pct if hero_ref != null else 1.0)
+	_ensure_anim()
+
+func _ensure_anim() -> void:
+	if _anim == null:
+		_anim = AnimatedSprite2D.new()
+		_anim.offset = Vector2(0, -28)
+		add_child(_anim)
+	_refresh_anim()
+
+func set_sprite_sheet(tex: Texture2D) -> void:
+	sprite_sheet = tex
+	_refresh_anim()
+
+func _refresh_anim() -> void:
+	_anim.visible = false
+	_anim_name = ""
+	if sprite_sheet == null:
+		push_error("BattleUnit %s has no sprite sheet" % display_name)
+		return
+	var frames := AssetRegistry.load_sheet_from(sprite_sheet)
+	if frames == null:
+		push_error("BattleUnit %s sheet failed to build" % display_name)
+		return
+	_anim.frames = frames
+	_anim.visible = true
+	_play_state_anim(true)
+
+## SpriteFrames from an already loaded strip. Registry caches nothing;
+## strips are small and shared by reference through ResourceLoader.
+func _play_state_anim(force: bool = false) -> void:
+	if _anim == null or not _anim.visible:
+		return
+	var want := "idle"
+	match state:
+		State.MOVING:
+			want = "move"
+		State.ATTACKING, State.CASTING:
+			want = "attack"
+		State.HIT, State.STUNNED:
+			want = "hit"
+		State.DEAD:
+			want = "death"
+	if force or want != _anim_name:
+		_anim_name = want
+		_anim.play(want)
+
+func _sync_anim_clock() -> void:
+	if _anim == null or controller == null:
+		return
+	if controller.clock.paused:
+		_anim.speed_scale = 0.0
+	else:
+		_anim.speed_scale = controller.clock.time_scale
+	_anim.flip_h = (team == "enemies")
 
 func is_alive_unit() -> bool:
 	return state != State.DEAD
+
+## Visual sync runs on render frames so pause freezes animation too.
+func _process(_delta: float) -> void:
+	_play_state_anim()
+	_sync_anim_clock()
+	if _anim != null and _anim.visible:
+		if state == State.DEAD:
+			_anim.self_modulate = Color(0.35, 0.35, 0.35, 1.0)
+		elif _hit_flash > 0.0 and not reduced_flashes:
+			_anim.self_modulate = Color(2.5, 2.5, 2.5, 1.0)
+		else:
+			_anim.self_modulate = Color.WHITE
 
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD or controller == null:
@@ -176,6 +244,8 @@ func _try_heal() -> bool:
 	state = State.CASTING
 	_cooldown = 1.0 / maxf(0.1, stats.attack_speed)
 	ally.heal(stats.attack)
+	if controller != null and controller.has_method("spawn_vfx"):
+		controller.spawn_vfx("heal", ally.global_position + Vector2(0, -20))
 	if controller.has_method("log_debug"):
 		controller.log_debug("%s heals %s (+%.1f)" % [display_name, ally.display_name, stats.attack])
 	return true
@@ -198,6 +268,8 @@ func _hit_target(victim: BattleUnit) -> void:
 	var roll: Dictionary = DamageResolver.compute(stats.attack, victim.stats.defense, stats.crit_chance, stats.crit_damage)
 	var final: float = DamageResolver.apply_resistance(float(roll["amount"]), damage_type, victim.resistances)
 	victim.take_damage(final, bool(roll["is_crit"]), self)
+	if controller != null and controller.has_method("spawn_vfx"):
+		controller.spawn_vfx("impact", victim.global_position + Vector2(0, -20))
 
 func _splash_strike() -> void:
 	if controller == null or not controller.has_method("all_units"):
@@ -339,59 +411,19 @@ func _sprite_frame() -> int:
 			return blink
 
 func _draw() -> void:
-	if state == State.DEAD and sprite_sheet == null:
-		draw_rect(Rect2(-10, -14, 20, 28), Color(0.25, 0.25, 0.25, 0.8))
-		draw_line(Vector2(-8, -12), Vector2(8, 12), Color.WHITE, 2.0)
-		draw_line(Vector2(-8, 12), Vector2(8, -12), Color.WHITE, 2.0)
-		return
-	if sprite_sheet != null:
-		_draw_sprite_unit()
-		return
-	var body := Color("#3b6fe0") if team == "heroes" else Color("#d64545")
-	if role == "healer":
-		body = Color("#3fd08c") if team == "heroes" else Color("#c05ad0")
-	if _hit_flash > 0.0 and not reduced_flashes:
-		body = Color.WHITE
-	draw_rect(Rect2(-10, -14, 20, 28), body)
-	draw_rect(Rect2(-10, -14, 20, 28), Color.BLACK, false, 1.0)
 	if is_elite:
-		draw_rect(Rect2(-12, -16, 24, 32), Color("#ffd94d"), false, 2.0)
+		draw_rect(Rect2(-34, -62, 68, 66), Color("#ffd94d"), false, 2.0)
 	if is_boss and phase > 1:
-		draw_rect(Rect2(-12, -16, 24, 32), Color("#ff4d6d"), false, 2.0)
+		draw_rect(Rect2(-34, -62, 68, 66), Color("#ff4d6d"), false, 2.0)
 	if state == State.CASTING:
-		if reduced_flashes:
-			draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.9), false, 2.0)
-		else:
-			var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 80.0)
-			draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.4 + 0.5 * pulse), false, 2.0)
-	var facing: float = 10.0 if team == "heroes" else -10.0
-	draw_line(Vector2.ZERO, Vector2(facing, 0), Color.WHITE, 2.0)
-	var fraction: float = clampf(hp / stats.max_hp, 0.0, 1.0)
-	draw_rect(Rect2(-12, -22, 24, 4), Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(-12, -22, 24.0 * fraction, 4), Color("#58d658"))
-	draw_string(ThemeDB.fallback_font, Vector2(-4, -26), _state_letter(), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
-	var name_w: float = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, -30), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
-	for i in mini(_statuses.size(), 4):
-		draw_rect(Rect2(-8 + i * 6.0, -38, 4, 4), Color("#b45cff"))
+		draw_rect(Rect2(-35, -63, 70, 68), Color(1, 0.85, 0.2, 0.9), false, 2.0)
+	_draw_bars(-70, -78)
 
-func _draw_sprite_unit() -> void:
-	var frame := _sprite_frame()
-	var flip := -1.0 if team == "enemies" else 1.0
-	var tint := Color.WHITE
-	if state == State.DEAD:
-		tint = Color(0.35, 0.35, 0.35, 1.0)
-	elif _hit_flash > 0.0 and not reduced_flashes:
-		tint = Color(2.5, 2.5, 2.5, 1.0)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(flip, 1.0))
-	draw_texture_rect_region(sprite_sheet, Rect2(-32, -32, 64, 64), Rect2(frame * 64, 0, 64, 64), tint)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	if is_elite:
-		draw_rect(Rect2(-14, -34, 28, 66), Color("#ffd94d"), false, 2.0)
-	if state == State.CASTING:
-		draw_rect(Rect2(-15, -35, 30, 68), Color(1, 0.85, 0.2, 0.9), false, 2.0)
+func _draw_bars(bar_y: float, name_y: float) -> void:
 	var fraction: float = clampf(hp / stats.max_hp, 0.0, 1.0)
-	draw_rect(Rect2(-14, -40, 28, 4), Color(0.1, 0.1, 0.1))
-	draw_rect(Rect2(-14, -40, 28.0 * fraction, 4), Color("#58d658"))
+	draw_rect(Rect2(-14, bar_y, 28, 4), Color(0.1, 0.1, 0.1))
+	draw_rect(Rect2(-14, bar_y, 28.0 * fraction, 4), Color("#58d658"))
 	var name_w: float = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, -44), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
+	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, name_y), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
+	for i in mini(_statuses.size(), 4):
+		draw_rect(Rect2(-8 + i * 6.0, bar_y - 8, 4, 4), Color("#b45cff"))

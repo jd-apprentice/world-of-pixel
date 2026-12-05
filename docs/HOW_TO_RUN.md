@@ -84,6 +84,16 @@ Expected: `SMOKE` PASS lines, no script errors.
   `godot --headless --path . --script res://tests/test_ui.gd`
   (components, contrast, HUD bounds, modal, tooltip).
 
+## Prompt 09 checks
+
+- Checker: `godot --headless --path . --script res://tools/check_assets.gd`
+  (exit 0, 23 files OK).
+- Headless asset drills:
+  `godot --headless --path . --script res://tests/test_assets.gd`
+  (registry, SpriteFrames, backgrounds, audit, anim names).
+- Visual: F6 on `res://tests/test_encounter.tscn`, real knight and
+  brawler fight over the glacier layers with impact and heal VFX.
+
 ## Prompt 08 checks
 
 - Hub: F6 on run root, toggle flashes, wipe with confirm.

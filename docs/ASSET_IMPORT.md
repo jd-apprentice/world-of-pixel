@@ -1,5 +1,18 @@
 # Asset import guide
 
+## Engine integration (Prompt 09, done)
+
+`AssetRegistry` builds every art path and SpriteFrames set from one
+place. Missing files return empty and the game falls back to
+placeholder rects instead of crashing.
+
+- Units: 6-frame 64px strips driven by `AnimatedSprite2D`, speed tied
+  to the battle clock, freeze on pause, flip for enemies.
+- Backgrounds: 3 static layers with sim-time sway (fixed camera).
+- VFX spawn on melee hits, projectile impacts and heals.
+- Checker enforces existence, sizes and the nearest filter:
+  `godot --headless --path . --script res://tools/check_assets.gd`
+
 ## Placeholders (checked in, replaceable)
 
 `tools/gen_placeholders.gd` generates deterministic PNG and WAV

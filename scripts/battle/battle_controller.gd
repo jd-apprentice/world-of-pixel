@@ -139,7 +139,21 @@ func _physics_process(delta: float) -> void:
 		log_debug("timeout heroes=%.2f enemies=%.2f" % [heroes_frac, enemies_frac])
 		_finish(heroes_frac >= enemies_frac)
 		return
+	_tick_vfx()
 	_check_end()
+
+func _tick_vfx() -> void:
+	if _bg_layers.size() >= 2:
+		_bg_layers[1].position.x = 320.0 + sin(_elapsed * 0.3) * 4.0
+	if _bg_layers.size() >= 3:
+		_bg_layers[2].position.x = 320.0 + sin(_elapsed * 0.5) * 2.0
+	var alive: Array[AnimatedSprite2D] = []
+	for shot in _vfx:
+		if is_instance_valid(shot):
+			alive.append(shot)
+	_vfx = alive
+	for shot in _vfx:
+		shot.speed_scale = 0.0 if clock.paused else clock.time_scale
 
 func _check_end() -> void:
 	if finished:
@@ -161,8 +175,57 @@ func start_encounter(encounter_id: String) -> bool:
 		return false
 	director = EncounterDirector.new()
 	director.setup(definition)
+	_setup_background(definition.zone_id)
 	_spawn_wave()
 	return true
+
+var _bg_layers: Array[Sprite2D] = []
+var _vfx: Array[AnimatedSprite2D] = []
+
+## Zone backgrounds. Missing layers fall back to nothing, never crash.
+func _setup_background(zone_id: String) -> void:
+	for layer in _bg_layers:
+		if is_instance_valid(layer):
+			layer.queue_free()
+	_bg_layers.clear()
+	var depth := 0
+	for layer_name in ["back", "mid", "front"]:
+		var path := AssetRegistry.background(zone_id, layer_name)
+		if path.is_empty():
+			continue
+		var sprite := Sprite2D.new()
+		sprite.texture = ResourceLoader.load(path) as Texture2D
+		sprite.position = Vector2(320, 180)
+		sprite.z_index = -30 + depth * 10
+		add_child(sprite)
+		move_child(sprite, depth)
+		_bg_layers.append(sprite)
+		depth += 1
+
+## One-shot effect. Driven by the sim clock so pause freezes it.
+func spawn_vfx(effect: String, pos: Vector2) -> void:
+	var path := AssetRegistry.vfx(effect)
+	if path.is_empty():
+		return
+	var strip := ResourceLoader.load(path) as Texture2D
+	if strip == null:
+		return
+	var frames := SpriteFrames.new()
+	frames.add_animation("play")
+	frames.set_animation_loop("play", false)
+	frames.set_animation_speed("play", 10.0)
+	for i in range(4):
+		var region := AtlasTexture.new()
+		region.atlas = strip
+		region.region = Rect2(i * 24, 0, 24, 24)
+		frames.add_frame("play", region)
+	var shot := AnimatedSprite2D.new()
+	shot.frames = frames
+	shot.position = pos
+	add_child(shot)
+	shot.play("play")
+	shot.animation_finished.connect(shot.queue_free)
+	_vfx.append(shot)
 
 func _spawn_wave() -> void:
 	var spawned: int = director.spawn_next(self)
@@ -183,7 +246,7 @@ func spawn_enemy(definition: EnemyDefinition, position: Vector2, mult: float = 1
 	stats.crit_chance = base.crit_chance
 	stats.crit_damage = base.crit_damage
 	var unit := add_unit(definition.display_name, "enemies", stats, position, false, 0.0, definition.role, definition.damage_type, definition.resistances)
-	unit.sprite_sheet = definition.sprite_sheet
+	unit.set_sprite_sheet(definition.sprite_sheet)
 	if definition.is_elite:
 		unit.apply_elite(definition.elite_mods)
 	if definition.is_boss:

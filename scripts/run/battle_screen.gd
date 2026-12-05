@@ -43,7 +43,7 @@ func _spawn_party() -> void:
 			continue
 		var lane: Vector2 = slots[index % slots.size()]
 		var spawned := _arena.add_unit(definition.display_name, "heroes", RunManager.party_battle_stats(hero), lane, false, 0.0, definition.role, definition.damage_type, definition.resistances, hero)
-		spawned.sprite_sheet = definition.sprite_sheet
+		spawned.set_sprite_sheet(definition.sprite_sheet)
 		index += 1
 func _clear() -> void:
 	if is_instance_valid(_hud):

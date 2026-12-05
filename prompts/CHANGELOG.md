@@ -2,15 +2,15 @@
 
 ## Unreleased
 
+- `code/09-art-integration.md`: done (commit pending, Prompt 09).
+  AssetRegistry, AnimatedSprite2D units, backgrounds, VFX hooks,
+  checker, 17 headless drills.
 - `art/briefs/_zone-bg-run.md`: new v1.0.0. Executed background
   prompts (back, mid, rejected front, approved front) with keying
   and composite checks.
 - `art/briefs/_sprite-pipeline.md`: v2.0.0. Full 6-frame recipe with
   copy-paste prompt templates (sheet, strip, idle2, stride, attack,
   hurt), assembly command, frame map. Proven on the knight.
-
-- `art/briefs/_sprite-pipeline.md`: new v1.0.0. Sheet to strip
-  pipeline proven on the knight (generate, process, portrait).
 - `art/briefs/knight-sprite-v2.md`: new. Adapts the user 12-frame
   chibi spec to game constraints.
 
