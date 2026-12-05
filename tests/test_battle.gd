@@ -75,10 +75,10 @@ func _cultist_stats() -> UnitStats:
 	return s
 
 func _spawn_teams() -> void:
-	arena.add_unit("Knight", "heroes", _knight_stats(), Vector2(110, 140))
-	arena.add_unit("Archer", "heroes", _archer_stats(), Vector2(90, 220))
-	arena.add_unit("Goblin", "enemies", _goblin_stats(), Vector2(520, 140))
-	arena.add_unit("Cultist", "enemies", _cultist_stats(), Vector2(530, 220), true, 0.8)
+	arena.add_unit("Knight", "heroes", _knight_stats(), Vector2(110, 240))
+	arena.add_unit("Archer", "heroes", _archer_stats(), Vector2(90, 254))
+	arena.add_unit("Goblin", "enemies", _goblin_stats(), Vector2(520, 240))
+	arena.add_unit("Cultist", "enemies", _cultist_stats(), Vector2(530, 254), true, 0.8)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()

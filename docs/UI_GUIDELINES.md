@@ -5,9 +5,10 @@
 - Internal resolution `640x360`, integer stretch. All pixel numbers
   below are internal pixels.
 - Safe zones: top strip `0..60`, bottom strip `306..360`. The arena
-  band `60..300` stays free of panels, bars and telegraphs.
-- `UiStyle.TOP_H` and `UiStyle.BOTTOM_Y` encode the zones. Battle
-  units clamp to `y 60..300` for the same reason.
+  ground band is `y 224..300`: units walk the road, the sky stays
+  decoration. Battle units clamp to `x 40..600, y 224..300`.
+- `UiStyle.TOP_H` and `UiStyle.BOTTOM_Y` encode the UI zones.
+  Telegraphs and VFX stay inside the ground band.
 
 ## Palette
 

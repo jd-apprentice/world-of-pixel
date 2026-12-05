@@ -17,7 +17,8 @@ enum State { IDLE, MOVING, ATTACKING, CASTING, HIT, STUNNED, DEAD }
 
 const MELEE_RANGE := 56.0
 const KITE_FRACTION := 0.5
-const MIN_POS := Vector2(40, 60)
+## Ground band: units walk the road, the sky is decoration.
+const MIN_POS := Vector2(40, 224)
 const MAX_POS := Vector2(600, 300)
 
 var display_name: String = "unit"

@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _spawn_party() -> void:
 	var party := Party.default_party()
-	var slots := [Vector2(110, 120), Vector2(90, 175), Vector2(110, 230), Vector2(90, 280)]
+	var slots := [Vector2(110, 232), Vector2(90, 254), Vector2(110, 276), Vector2(90, 296)]
 	var index := 0
 	for hero in party.members:
 		var definition: HeroDefinition = hero.load_definition()

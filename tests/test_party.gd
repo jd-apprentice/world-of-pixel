@@ -63,31 +63,31 @@ func _xp_curve() -> void:
 
 func _healer() -> void:
 	var arena := _arena()
-	var healer: BattleUnit = arena.add_unit("Priest", "heroes", _stats(65.0, 7.0, 170.0), Vector2(100, 150), false, 0.0, "healer")
-	var ally: BattleUnit = arena.add_unit("Knight", "heroes", _stats(100.0, 10.0, 40.0), Vector2(140, 150))
-	arena.add_unit("Goblin", "enemies", _stats(60.0, 8.0, 40.0), Vector2(500, 150))
+	var healer: BattleUnit = arena.add_unit("Priest", "heroes", _stats(65.0, 7.0, 170.0), Vector2(100, 250), false, 0.0, "healer")
+	var ally: BattleUnit = arena.add_unit("Knight", "heroes", _stats(100.0, 10.0, 40.0), Vector2(140, 250))
+	arena.add_unit("Goblin", "enemies", _stats(60.0, 8.0, 40.0), Vector2(500, 250))
 	ally.take_damage(50.0)
 	var before: float = ally.hp
 	for i in 200:
 		healer._physics_process(1.0 / 60.0)
 	_check("healer restores ally", ally.hp > before)
-	_check("healer holds position", healer.global_position == Vector2(100, 150))
+	_check("healer holds position", healer.global_position == Vector2(100, 250))
 	arena.queue_free()
 
 func _taunt() -> void:
 	var arena := _arena()
-	var tank: BattleUnit = arena.add_unit("Tank", "heroes", _stats(130.0, 11.0, 44.0), Vector2(200, 150), false, 0.0, "tank")
-	arena.add_unit("Dps", "heroes", _stats(90.0, 14.0, 40.0), Vector2(250, 150))
-	var seeker: BattleUnit = arena.add_unit("Orc", "enemies", _stats(80.0, 10.0, 40.0), Vector2(320, 150))
+	var tank: BattleUnit = arena.add_unit("Tank", "heroes", _stats(130.0, 11.0, 44.0), Vector2(200, 250), false, 0.0, "tank")
+	arena.add_unit("Dps", "heroes", _stats(90.0, 14.0, 40.0), Vector2(250, 250))
+	var seeker: BattleUnit = arena.add_unit("Orc", "enemies", _stats(80.0, 10.0, 40.0), Vector2(320, 250))
 	_check("taunt pulls aggro", arena.acquire_target(seeker) == tank)
-	tank.position = Vector2(100, 150)
+	tank.position = Vector2(100, 250)
 	_check("taunt out of radius ignored", arena.acquire_target(seeker) != tank)
 	arena.queue_free()
 
 func _kite() -> void:
 	var arena := _arena()
-	var archer: BattleUnit = arena.add_unit("Archer", "heroes", _stats(70.0, 9.0, 200.0), Vector2(100, 150), false, 0.0, "ranged_dps")
-	arena.add_unit("Wolf", "enemies", _stats(50.0, 8.0, 40.0), Vector2(160, 150))
+	var archer: BattleUnit = arena.add_unit("Archer", "heroes", _stats(70.0, 9.0, 200.0), Vector2(100, 250), false, 0.0, "ranged_dps")
+	arena.add_unit("Wolf", "enemies", _stats(50.0, 8.0, 40.0), Vector2(160, 250))
 	archer._physics_process(1.0)
 	_check("ranged kites away", archer.global_position.x < 100.0)
 	arena.queue_free()
@@ -96,7 +96,7 @@ func _wounded_carryover() -> void:
 	var arena := _arena()
 	var hero := HeroInstance.new()
 	hero.hero_id = "knight"
-	arena.add_unit("Knight", "heroes", _stats(100.0, 10.0, 40.0), Vector2(100, 150), false, 0.0, "tank", "physical", {}, hero)
+	arena.add_unit("Knight", "heroes", _stats(100.0, 10.0, 40.0), Vector2(100, 250), false, 0.0, "tank", "physical", {}, hero)
 	var unit: BattleUnit = arena.units[0]
 	unit.take_damage(30.0)
 	arena._finish(true)
