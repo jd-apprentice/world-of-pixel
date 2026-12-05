@@ -96,6 +96,7 @@ func _item_slot() -> void:
 	slot.pressed.emit()
 	_check("slot picked emits uid", fired == ["item_9"])
 	_check("slot rarity color", slot.modulate == Rarity.color_for("rare"))
+	_check("slot shows item icon", slot.icon == definition.icon and slot.icon != null)
 	var sold_slot := ItemSlot.new()
 	_add(sold_slot)
 	sold_slot.setup("x", definition, 0, true)

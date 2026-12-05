@@ -26,8 +26,8 @@ func _ready() -> void:
 func popup(title: String, body: String, duration: float = 4.0) -> void:
 	_title.text = title
 	_body.text = body
-	var pos := get_global_mouse_position() + Vector2(12, 12)
-	position = pos
+	if is_inside_tree() and get_viewport() != null:
+		position = get_global_mouse_position() + Vector2(12, 12)
 	_timer = duration
 	visible = true
 

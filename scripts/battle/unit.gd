@@ -115,11 +115,11 @@ func _refresh_anim() -> void:
 	_anim.visible = false
 	_anim_name = ""
 	if sprite_sheet == null:
-		push_error("BattleUnit %s has no sprite sheet" % display_name)
+		push_warning("BattleUnit %s has no sprite sheet" % display_name)
 		return
 	var frames := AssetRegistry.load_sheet_from(sprite_sheet)
 	if frames == null:
-		push_error("BattleUnit %s sheet failed to build" % display_name)
+		push_warning("BattleUnit %s sheet failed to build" % display_name)
 		return
 	_anim.frames = frames
 	_anim.visible = true

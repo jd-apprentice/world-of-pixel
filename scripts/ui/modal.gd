@@ -51,7 +51,8 @@ func _build(title: String, body: String) -> void:
 	UiStyle.apply_button(confirm, UiStyle.GOLD)
 	confirm.pressed.connect(_on_confirm)
 	row.add_child(confirm)
-	confirm.grab_focus()
+	if is_inside_tree():
+		confirm.grab_focus()
 
 func _on_confirm() -> void:
 	_callback.call()
