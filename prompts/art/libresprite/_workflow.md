@@ -16,6 +16,23 @@ converts). Hand pixel judgment stays manual. Prefer CLI plus
 checked-in `.js` scripts over GUI clicks whenever the step is
 deterministic.
 
+## CLI verdict (verified 2026-12-05, local 1.2-dev)
+
+Yes, usable, and useful for exactly four jobs:
+
+1. Deterministic assembly: loose frames to `.aseprite` to a locked
+   strip (`--sheet --sheet-type horizontal --shape-padding 0`).
+2. Palette ops: RGB to Indexed against the game palette.
+3. Batch export per tag (`--frame-tag idle` to `anim_idle.png`)
+   plus JSON metadata (`--data --format json-hash`) that the game
+   importer reads in Prompt 09.
+4. Verification: `--list-tags` asserts structure headlessly.
+
+Limits: scripts are JavaScript, not Lua. In batch mode
+`app.activeImage` is null and `command.ChangePixelFormat()` can
+segfault (do color-mode work in the app). Scripts run unsandboxed:
+only ever run our own checked-in scripts.
+
 Manual work, same steps for every unit. The per-asset files below only
 fill in the design specifics.
 
