@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 400.0
+attack = 18.0
+defense = 4.0
+attack_speed = 0.8
+attack_range = 60.0
+move_speed = 34.0
+
+[resource]
+script = ExtResource("1")
+id = "frost_guardian"
+display_name = "Frost Guardian"
+role = "tank"
+is_boss = true
+base_stats = SubResource("stats")
+damage_type = "ice"
+resistances = {"ice": 0.5}
+ai_profile = "boss_pressure"
+loot_table_id = "zone1_boss"
+phases = [{ "threshold": 0.5, "attack_pct": 0.3, "attack_speed_pct": 0.2 }]
+splash_radius = 120.0

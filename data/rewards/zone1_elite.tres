@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RewardTable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/reward_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zone1_elite"
+gold_min = 20
+gold_max = 35
+item_ids = Array[String]([])
+hero_ids = Array[String]([])

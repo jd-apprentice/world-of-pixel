@@ -49,3 +49,11 @@ Expected: `SMOKE` PASS lines, no script errors.
 - Headless role drills:
   `godot --headless --path . --script res://tests/test_party.gd`
   (17 checks: synergies, xp, healer, taunt, kite, carryover, resists).
+
+## Prompt 04 checks
+
+- Boss fight: F6 on `res://tests/test_encounter.tscn` (BossBar,
+  phase warnings, F forces phase, K kills adds).
+- Headless enemy drills:
+  `godot --headless --path . --script res://tests/test_enemies.gd`
+  (20 checks: roles, support, summons, elite, phases, splash, waves).

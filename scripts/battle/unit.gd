@@ -26,6 +26,10 @@ var role: String = "melee_dps"
 var damage_type: String = "physical"
 var resistances: Dictionary = {}
 var taunting: bool = false
+var is_elite: bool = false
+var is_boss: bool = false
+var phase: int = 1
+var splash_radius: float = 0.0
 var stats: UnitStats
 var is_heavy: bool = false
 var telegraph_time: float = 0.0
@@ -40,7 +44,39 @@ var _cooldown: float = 0.0
 var _telegraph_left: float = 0.0
 var _hit_flash: float = 0.0
 var _stun_left: float = 0.0
+var _recover_left: float = 0.0
+var _phase_thresholds: Array = []
+var _phase_mods: Array = []
+var _summon_id: String = ""
+var _summon_cooldown: float = 8.0
+var _summon_cap: int = 0
+var _summon_timer: float = 0.0
+var _summons: Array[BattleUnit] = []
 var _statuses: Array[StatusEffect] = []
+
+## Boss setup. phases is an Array of Dictionaries with threshold and mods.
+## threshold is the HP fraction that triggers the next phase.
+func configure_boss(phases: Array, splash: float) -> void:
+	is_boss = true
+	splash_radius = splash
+	for entry in phases:
+		_phase_thresholds.append(float(entry.get("threshold", 0.5)))
+		_phase_mods.append(entry)
+
+## Elite setup. Supported keys: max_hp_pct, attack_pct, defense_flat.
+func apply_elite(mods: Dictionary) -> void:
+	is_elite = true
+	stats.max_hp *= 1.0 + float(mods.get("max_hp_pct", 0.0))
+	stats.attack *= 1.0 + float(mods.get("attack_pct", 0.0))
+	stats.defense += float(mods.get("defense_flat", 0.0))
+	hp = stats.max_hp
+	scale = Vector2(1.3, 1.3)
+
+func configure_summoner(summon_id: String, cooldown: float, cap: int) -> void:
+	_summon_id = summon_id
+	_summon_cooldown = cooldown
+	_summon_cap = cap
+	_summon_timer = cooldown
 
 func setup(p_name: String, p_team: String, p_stats: UnitStats, p_controller: Node, p_heavy: bool = false, p_telegraph: float = 0.0, p_role: String = "melee_dps", p_damage_type: String = "physical", p_resistances: Dictionary = {}) -> void:
 	display_name = p_name
@@ -72,6 +108,12 @@ func _physics_process(delta: float) -> void:
 		state = State.STUNNED
 		queue_redraw()
 		return
+	if _recover_left > 0.0:
+		_recover_left -= step
+		state = State.CASTING
+		queue_redraw()
+		return
+	_tick_summon(step)
 	if _hit_flash > 0.0:
 		_hit_flash -= step
 	if _cooldown > 0.0:
@@ -141,12 +183,29 @@ func _strike() -> void:
 		return
 	state = State.ATTACKING
 	_cooldown = 1.0 / maxf(0.1, stats.attack_speed)
-	if stats.attack_range > MELEE_RANGE:
+	if splash_radius > 0.0:
+		_splash_strike()
+	elif stats.attack_range > MELEE_RANGE:
 		controller.spawn_projectile(self, target)
 	else:
-		var roll: Dictionary = DamageResolver.compute(stats.attack, target.stats.defense, stats.crit_chance, stats.crit_damage)
-		var final: float = DamageResolver.apply_resistance(float(roll["amount"]), damage_type, target.resistances)
-		target.take_damage(final, bool(roll["is_crit"]), self)
+		_hit_target(target)
+
+func _hit_target(victim: BattleUnit) -> void:
+	var roll: Dictionary = DamageResolver.compute(stats.attack, victim.stats.defense, stats.crit_chance, stats.crit_damage)
+	var final: float = DamageResolver.apply_resistance(float(roll["amount"]), damage_type, victim.resistances)
+	victim.take_damage(final, bool(roll["is_crit"]), self)
+
+func _splash_strike() -> void:
+	if controller == null or not controller.has_method("all_units"):
+		return
+	for victim in controller.all_units():
+		if not is_instance_valid(victim) or not victim.is_alive_unit():
+			continue
+		if victim.team == team:
+			continue
+		if global_position.distance_to(victim.global_position) > splash_radius:
+			continue
+		_hit_target(victim)
 
 func take_damage(amount: float, is_crit: bool = false, _source: BattleUnit = null) -> void:
 	if state == State.DEAD:
@@ -158,6 +217,8 @@ func take_damage(amount: float, is_crit: bool = false, _source: BattleUnit = nul
 	damage_received.emit(amount, is_crit)
 	if hp <= 0.0:
 		_die()
+		return
+	_check_phase()
 
 func heal(amount: float) -> void:
 	if state == State.DEAD:
@@ -205,6 +266,46 @@ func _die() -> void:
 	_stun_left = 0.0
 	died.emit(self)
 
+func _check_phase() -> void:
+	if not is_boss or state == State.DEAD:
+		return
+	if phase - 1 >= _phase_thresholds.size():
+		return
+	var fraction: float = hp / stats.max_hp
+	if fraction > float(_phase_thresholds[phase - 1]):
+		return
+	phase += 1
+	var mods: Dictionary = _phase_mods[phase - 2]
+	stats.attack *= 1.0 + float(mods.get("attack_pct", 0.0))
+	stats.attack_speed *= 1.0 + float(mods.get("attack_speed_pct", 0.0))
+	stats.defense += float(mods.get("defense_flat", 0.0))
+	_statuses.clear()
+	_stun_left = 0.0
+	_recover_left = 1.0
+	_cooldown = 0.0
+	if controller != null and controller.has_method("notify_phase"):
+		controller.notify_phase(self)
+
+func _tick_summon(step: float) -> void:
+	if role != "summoner" or _summon_id.is_empty() or state == State.DEAD:
+		return
+	var alive: Array[BattleUnit] = []
+	for u in _summons:
+		if is_instance_valid(u) and u.is_alive_unit():
+			alive.append(u)
+	_summons = alive
+	if _summons.size() >= _summon_cap:
+		_summon_timer = _summon_cooldown
+		return
+	_summon_timer -= step
+	if _summon_timer > 0.0:
+		return
+	_summon_timer = _summon_cooldown
+	if controller != null and controller.has_method("spawn_summon"):
+		var child: BattleUnit = controller.spawn_summon(self, _summon_id)
+		if child != null:
+			_summons.append(child)
+
 func _state_letter() -> String:
 	match state:
 		State.MOVING:
@@ -234,6 +335,10 @@ func _draw() -> void:
 		body = Color.WHITE
 	draw_rect(Rect2(-10, -14, 20, 28), body)
 	draw_rect(Rect2(-10, -14, 20, 28), Color.BLACK, false, 1.0)
+	if is_elite:
+		draw_rect(Rect2(-12, -16, 24, 32), Color("#ffd94d"), false, 2.0)
+	if is_boss and phase > 1:
+		draw_rect(Rect2(-12, -16, 24, 32), Color("#ff4d6d"), false, 2.0)
 	if state == State.CASTING:
 		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 80.0)
 		draw_rect(Rect2(-13, -17, 26, 34), Color(1, 0.85, 0.2, 0.4 + 0.5 * pulse), false, 2.0)
@@ -243,3 +348,7 @@ func _draw() -> void:
 	draw_rect(Rect2(-12, -22, 24, 4), Color(0.1, 0.1, 0.1))
 	draw_rect(Rect2(-12, -22, 24.0 * fraction, 4), Color("#58d658"))
 	draw_string(ThemeDB.fallback_font, Vector2(-4, -26), _state_letter(), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	var name_w: float = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, -30), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
+	for i in mini(_statuses.size(), 4):
+		draw_rect(Rect2(-8 + i * 6.0, -38, 4, 4), Color("#b45cff"))

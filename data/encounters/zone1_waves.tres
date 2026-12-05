@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zone1_waves"
+display_name = "Glacier Gate Rush"
+zone_id = "zone_glacier"
+composition = {"goblin": 2, "slinger": 1}
+waves = 2
+difficulty_scalar = 1.0
+reward_table_id = "zone1_normal"

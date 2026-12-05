@@ -1,7 +1,8 @@
 class_name EnemyDefinition
 extends Resource
 
-## Data for one enemy or elite. Bosses reuse this with phases in M3.
+## Data for one enemy, elite or boss. Bosses use phases, elites use
+## elite_mods, summoners use summon_id. All numbers live here.
 
 @export var id: String = ""
 @export var display_name: String = ""
@@ -15,3 +16,9 @@ extends Resource
 @export var ai_profile: String = "chase_nearest"
 @export var ability_ids: Array[String] = []
 @export var loot_table_id: String = ""
+@export var elite_mods: Dictionary = {}
+@export var phases: Array = []
+@export var splash_radius: float = 0.0
+@export var summon_id: String = ""
+@export var summon_cooldown: float = 8.0
+@export var summon_cap: int = 2

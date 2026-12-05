@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `code/04-enemies-bosses.md`: done (commit pending, Prompt 04
+  enemies). 5 commons, 1 elite, 2-phase boss, waves, BossBar,
+  20 headless drills.
 - `code/03-heroes-party.md`: done (commit pending, Prompt 03 heroes).
   Roles, traits, xp, roster screen, 17 headless drills.
 

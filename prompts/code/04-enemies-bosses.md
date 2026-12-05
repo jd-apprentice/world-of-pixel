@@ -2,7 +2,7 @@
 id: 04-enemies-bosses
 title: Enemies, elites and bosses
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 55.0
+attack = 6.0
+defense = 0.0
+attack_speed = 0.8
+attack_range = 170.0
+move_speed = 42.0
+
+[resource]
+script = ExtResource("1")
+id = "acolyte"
+display_name = "Acolyte"
+role = "healer"
+base_stats = SubResource("stats")
+damage_type = "holy"
+ai_profile = "stay_back"
+loot_table_id = "zone1_normal"

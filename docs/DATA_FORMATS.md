@@ -7,7 +7,13 @@ Resource classes in `scripts/data/`, content in `data/`.
   base_stats, damage_type, resistances, growth_per_level,
   ability_ids, trait_ids, equipment_slots.
 - `EnemyDefinition` (`data/enemies/<id>.tres`): same shape plus
-  ai_profile, loot_table_id, is_elite, is_boss.
+  ai_profile, loot_table_id, is_elite, is_boss, elite_mods, phases,
+  splash_radius, summon_id, summon_cooldown, summon_cap.
+- `EncounterDefinition` (`data/encounters/<id>.tres`): id,
+  display_name, zone_id, composition (`{enemy_id: count}`), waves,
+  difficulty_scalar, reward_table_id, arena_background.
+- `RewardTable` (`data/rewards/<id>.tres`): id, gold_min, gold_max,
+  item_ids, hero_ids. Elites and bosses point at richer tables.
 - `TraitDefinition` (`data/traits/<id>.tres`): display_name,
   description, thresholds (`{count: mods}`).
 - `AbilityDefinition` (`data/abilities/<id>.tres`): target_kind, range,
@@ -28,3 +34,7 @@ Rules:
   them but never hardcode per-id values.
 - Heroes: knight, brawler, archer, priest. Traits: vanguard,
   oathbound, deadeye, faith.
+- Enemies: goblin, slinger, brute, acolyte, broodmother,
+  brute_elite, frost_guardian. Encounters: zone1_node1,
+  zone1_waves, zone1_boss. Rewards: zone1_normal, zone1_elite,
+  zone1_boss.

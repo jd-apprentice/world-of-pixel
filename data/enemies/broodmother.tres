@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("2")
+max_hp = 80.0
+attack = 7.0
+defense = 1.0
+attack_speed = 0.7
+attack_range = 160.0
+move_speed = 40.0
+
+[resource]
+script = ExtResource("1")
+id = "broodmother"
+display_name = "Broodmother"
+role = "summoner"
+base_stats = SubResource("stats")
+damage_type = "physical"
+ai_profile = "stay_back"
+loot_table_id = "zone1_normal"
+summon_id = "goblin"
+summon_cooldown = 8.0
+summon_cap = 2

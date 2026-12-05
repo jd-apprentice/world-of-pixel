@@ -13,6 +13,8 @@ signal unit_died(unit: BattleUnit)
 signal status_applied(unit: BattleUnit, status_id: String)
 signal battle_started
 signal battle_finished(victory: bool)
+signal wave_started(wave: int, total: int)
+signal boss_phase_changed(unit: BattleUnit, phase: int)
 
 const UnitScene: PackedScene = preload("res://scenes/battle/unit.tscn")
 const ProjectileScene: PackedScene = preload("res://scenes/battle/projectile.tscn")
@@ -25,6 +27,7 @@ var units: Array[BattleUnit] = []
 var running: bool = false
 var finished: bool = false
 var result_victory: bool = false
+var director: EncounterDirector = null
 
 var _elapsed: float = 0.0
 
@@ -107,6 +110,9 @@ func set_speed(value: float) -> void:
 func alive_count(team: String) -> int:
 	return TargetingService.count_alive(units, team)
 
+func all_units() -> Array[BattleUnit]:
+	return units
+
 func hp_fraction(team: String) -> float:
 	var total := 0.0
 	var current := 0.0
@@ -141,7 +147,63 @@ func _check_end() -> void:
 	if heroes == 0:
 		_finish(false)
 	elif enemies == 0:
-		_finish(true)
+		if director != null and director.has_next():
+			_spawn_wave()
+		else:
+			_finish(true)
+
+func start_encounter(encounter_id: String) -> bool:
+	var definition := EncounterDirector.load_definition(encounter_id)
+	if definition == null:
+		push_warning("BattleController: missing encounter %s" % encounter_id)
+		return false
+	director = EncounterDirector.new()
+	director.setup(definition)
+	_spawn_wave()
+	return true
+
+func _spawn_wave() -> void:
+	var spawned: int = director.spawn_next(self)
+	var mult: float = director.wave_mult(director.current_wave)
+	log_debug("wave %d/%d mult=%.2f spawned=%d" % [director.current_wave, director.total_waves(), mult, spawned])
+	wave_started.emit(director.current_wave, director.total_waves())
+
+## Spawns one enemy from a definition with a wave multiplier.
+func spawn_enemy(definition: EnemyDefinition, position: Vector2, mult: float = 1.0) -> BattleUnit:
+	var stats := UnitStats.new()
+	var base: UnitStats = definition.base_stats
+	stats.max_hp = base.max_hp * mult
+	stats.attack = base.attack * mult
+	stats.defense = base.defense
+	stats.attack_speed = base.attack_speed
+	stats.attack_range = base.attack_range
+	stats.move_speed = base.move_speed
+	stats.crit_chance = base.crit_chance
+	stats.crit_damage = base.crit_damage
+	var unit := add_unit(definition.display_name, "enemies", stats, position, false, 0.0, definition.role, definition.damage_type, definition.resistances)
+	if definition.is_elite:
+		unit.apply_elite(definition.elite_mods)
+	if definition.is_boss:
+		unit.configure_boss(definition.phases, definition.splash_radius)
+		unit.is_heavy = true
+		unit.telegraph_time = 1.0
+	if definition.role == "summoner":
+		unit.configure_summoner(definition.summon_id, definition.summon_cooldown, definition.summon_cap)
+	return unit
+
+## Summoner spawn. Capped by the caller. Returns null on bad data.
+func spawn_summon(owner: BattleUnit, enemy_id: String) -> BattleUnit:
+	var definition := EncounterDirector.load_enemy(enemy_id)
+	if definition == null:
+		return null
+	var offset := Vector2(-40.0, 24.0 if owner.position.y < 180.0 else -24.0)
+	var child := spawn_enemy(definition, owner.position + offset, 1.0)
+	log_debug("%s summons %s" % [owner.display_name, definition.display_name])
+	return child
+
+func notify_phase(unit: BattleUnit) -> void:
+	boss_phase_changed.emit(unit, unit.phase)
+	log_debug("%s enters phase %d" % [unit.display_name, unit.phase])
 
 func _finish(victory: bool) -> void:
 	if finished:
