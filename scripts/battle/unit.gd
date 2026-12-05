@@ -26,6 +26,7 @@ var role: String = "melee_dps"
 var damage_type: String = "physical"
 var resistances: Dictionary = {}
 var taunting: bool = false
+var sprite_sheet: Texture2D = null
 var is_elite: bool = false
 var is_boss: bool = false
 var reduced_flashes: bool = false
@@ -323,11 +324,24 @@ func _state_letter() -> String:
 			return "X"
 	return "I"
 
+func _sprite_frame() -> int:
+	match state:
+		State.MOVING:
+			return 1
+		State.ATTACKING, State.CASTING:
+			return 2
+		State.HIT, State.STUNNED:
+			return 3
+	return 0
+
 func _draw() -> void:
-	if state == State.DEAD:
+	if state == State.DEAD and sprite_sheet == null:
 		draw_rect(Rect2(-10, -14, 20, 28), Color(0.25, 0.25, 0.25, 0.8))
 		draw_line(Vector2(-8, -12), Vector2(8, 12), Color.WHITE, 2.0)
 		draw_line(Vector2(-8, 12), Vector2(8, -12), Color.WHITE, 2.0)
+		return
+	if sprite_sheet != null:
+		_draw_sprite_unit()
 		return
 	var body := Color("#3b6fe0") if team == "heroes" else Color("#d64545")
 	if role == "healer":
@@ -356,3 +370,20 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, -30), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))
 	for i in mini(_statuses.size(), 4):
 		draw_rect(Rect2(-8 + i * 6.0, -38, 4, 4), Color("#b45cff"))
+
+func _draw_sprite_unit() -> void:
+	var frame := _sprite_frame()
+	var flip := -1.0 if team == "enemies" else 1.0
+	var tint := Color(0.35, 0.35, 0.35, 1.0) if state == State.DEAD else Color.WHITE
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(flip, 1.0))
+	draw_texture_rect_region(sprite_sheet, Rect2(-32, -32, 64, 64), Rect2(frame * 64, 0, 64, 64), tint)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if is_elite:
+		draw_rect(Rect2(-14, -34, 28, 66), Color("#ffd94d"), false, 2.0)
+	if state == State.CASTING:
+		draw_rect(Rect2(-15, -35, 30, 68), Color(1, 0.85, 0.2, 0.9), false, 2.0)
+	var fraction: float = clampf(hp / stats.max_hp, 0.0, 1.0)
+	draw_rect(Rect2(-14, -40, 28, 4), Color(0.1, 0.1, 0.1))
+	draw_rect(Rect2(-14, -40, 28.0 * fraction, 4), Color("#58d658"))
+	var name_w: float = ThemeDB.fallback_font.get_string_size(display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	draw_string(ThemeDB.fallback_font, Vector2(-name_w / 2.0, -44), display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.85))

@@ -50,6 +50,7 @@ func _run_all() -> void:
 	_hud_bounds()
 	_boss_bar()
 	_focus()
+	_sprite_strip()
 
 func _contrast() -> void:
 	_check("text on bg clears 4.5", UiStyle.contrast(UiStyle.TEXT, UiStyle.BG) >= 4.5)
@@ -197,3 +198,20 @@ func _focus() -> void:
 	_check("components focusable", slot.focus_mode == Control.FOCUS_ALL and button.focus_mode == Control.FOCUS_ALL)
 	slot.queue_free()
 	button.queue_free()
+
+func _sprite_strip() -> void:
+	var strip := load("res://assets/characters/heroes/knight/knight.png") as Texture2D
+	_check("knight strip loads", strip != null)
+	if strip == null:
+		return
+	_check("strip is 4x64 cells", strip.get_size() == Vector2(256, 64))
+	var unit := _unit()
+	unit.sprite_sheet = strip
+	unit.state = BattleUnit.State.IDLE
+	_check("idle maps frame 0", unit._sprite_frame() == 0)
+	unit.state = BattleUnit.State.MOVING
+	_check("move maps frame 1", unit._sprite_frame() == 1)
+	unit.state = BattleUnit.State.ATTACKING
+	_check("attack maps frame 2", unit._sprite_frame() == 2)
+	unit.state = BattleUnit.State.HIT
+	_check("hit maps frame 3", unit._sprite_frame() == 3)

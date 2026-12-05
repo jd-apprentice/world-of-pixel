@@ -42,9 +42,9 @@ func _spawn_party() -> void:
 		if definition == null or hero.hp_pct <= 0.0:
 			continue
 		var lane: Vector2 = slots[index % slots.size()]
-		_arena.add_unit(definition.display_name, "heroes", RunManager.party_battle_stats(hero), lane, false, 0.0, definition.role, definition.damage_type, definition.resistances, hero)
+		var spawned := _arena.add_unit(definition.display_name, "heroes", RunManager.party_battle_stats(hero), lane, false, 0.0, definition.role, definition.damage_type, definition.resistances, hero)
+		spawned.sprite_sheet = definition.sprite_sheet
 		index += 1
-
 func _clear() -> void:
 	if is_instance_valid(_hud):
 		_hud.queue_free()

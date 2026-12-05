@@ -10,6 +10,7 @@ extends Resource
 @export var is_elite: bool = false
 @export var is_boss: bool = false
 @export var sprite_frames: SpriteFrames
+@export var sprite_sheet: Texture2D
 @export var base_stats: UnitStats
 @export var damage_type: String = "physical"
 @export var resistances: Dictionary = {}

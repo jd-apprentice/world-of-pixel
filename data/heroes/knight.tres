@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/data/hero_definition.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/data/unit_stats.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/heroes/knight/knight.png" id="3"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("2")
@@ -22,5 +23,6 @@ role = "tank"
 rarity = "common"
 base_stats = SubResource("stats")
 damage_type = "physical"
+sprite_sheet = ExtResource("3")
 ability_ids = Array[String]([])
 trait_ids = Array[String](["vanguard", "oathbound"])

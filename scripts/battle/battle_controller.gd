@@ -183,6 +183,7 @@ func spawn_enemy(definition: EnemyDefinition, position: Vector2, mult: float = 1
 	stats.crit_chance = base.crit_chance
 	stats.crit_damage = base.crit_damage
 	var unit := add_unit(definition.display_name, "enemies", stats, position, false, 0.0, definition.role, definition.damage_type, definition.resistances)
+	unit.sprite_sheet = definition.sprite_sheet
 	if definition.is_elite:
 		unit.apply_elite(definition.elite_mods)
 	if definition.is_boss:
