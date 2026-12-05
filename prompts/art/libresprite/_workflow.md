@@ -6,6 +6,16 @@ status: ready
 
 # LibreSprite standard pass
 
+Local install confirmed: LibreSprite 1.2-dev with a working CLI
+(`--batch`, `--script`, `--sheet`, `--trim`, `--frame-tag`).
+Scripts are JavaScript (QuickJS), not Lua.
+
+That corrects the earlier no-CLI claim: the agent can run the
+mechanical parts headlessly (sheet export per tag, trims, batch
+converts). Hand pixel judgment stays manual. Prefer CLI plus
+checked-in `.js` scripts over GUI clicks whenever the step is
+deterministic.
+
 Manual work, same steps for every unit. The per-asset files below only
 fill in the design specifics.
 
