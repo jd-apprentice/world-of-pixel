@@ -50,6 +50,9 @@ func _line(img: Image, x0: int, y0: int, x1: int, y1: int, c: Color) -> void:
 		_px(img, int(round(lerpf(x0, x1, t))), int(round(lerpf(y0, y1, t))), c)
 
 func _save(img: Image, path: String) -> void:
+	if FileAccess.file_exists(path):
+		print("gen_placeholders: kept existing ", path)
+		return
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	if img.save_png(path) != OK:
 		push_error("gen failed: %s" % path)
