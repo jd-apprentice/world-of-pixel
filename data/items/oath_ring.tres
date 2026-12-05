@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "oath_ring"
+display_name = "Oath Ring"
+description = "Sworn on the glacier. +10% max HP."
+slot = "accessory"
+rarity = "rare"
+price = 40
+stat_pct = {"max_hp": 0.10}

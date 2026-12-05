@@ -48,7 +48,7 @@ func _spawn_party() -> void:
 		if definition == null or hero.hp_pct <= 0.0:
 			continue
 		var lane: Vector2 = slots[index % slots.size()]
-		_arena.add_unit(definition.display_name, "heroes", RunManager.party.battle_stats_for(hero), lane, false, 0.0, definition.role, definition.damage_type, definition.resistances, hero)
+		_arena.add_unit(definition.display_name, "heroes", RunManager.party_battle_stats(hero), lane, false, 0.0, definition.role, definition.damage_type, definition.resistances, hero)
 		index += 1
 
 func _clear() -> void:

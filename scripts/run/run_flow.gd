@@ -12,6 +12,8 @@ signal run_ended(victory: bool)
 var state := RunState.new()
 var party: Party = null
 var pending: Dictionary = {}
+var inventory := Inventory.new()
+var stock := ShopStock.new()
 var _rng := RandomNumberGenerator.new()
 
 func start_new(zone_id: String, seed_value: int) -> bool:
@@ -24,6 +26,10 @@ func start_new(zone_id: String, seed_value: int) -> bool:
 	state.nodes = zone.nodes.duplicate(true)
 	_rng.seed = seed_value
 	party = Party.default_party()
+	inventory = Inventory.new()
+	inventory.add_item("healing_potion")
+	inventory.add_item("healing_potion")
+	party.inventory = inventory
 	sync_party()
 	return true
 
@@ -109,6 +115,93 @@ func finish_rest() -> void:
 func leave_shop() -> void:
 	advance()
 
+const SHOP_POOL: Array[String] = ["iron_sword", "ranger_bow", "ritual_staff", "iron_plate", "leather_garb", "wolf_fang", "oath_ring", "healing_potion", "frost_salve", "frostbell", "ember_charm"]
+
+func open_shop(count: int = 4) -> void:
+	stock.generate(SHOP_POOL, count, _rng)
+
+func buy_offer(uid: String) -> Dictionary:
+	var offer := stock.find(uid)
+	if offer.is_empty():
+		return {"ok": false, "reason": "no offer"}
+	if bool(offer.get("sold", false)):
+		return {"ok": false, "reason": "already sold"}
+	var definition := Inventory.load_definition(str(offer["item_id"]))
+	if definition == null:
+		return {"ok": false, "reason": "unknown item"}
+	if state.gold < definition.price:
+		return {"ok": false, "reason": "not enough gold"}
+	var added := inventory.add_item(definition.id)
+	if not bool(added.get("ok", false)):
+		return {"ok": false, "reason": str(added.get("reason", "full"))}
+	state.gold -= definition.price
+	stock.mark_sold(uid)
+	return {"ok": true, "uid": str(added.get("uid", ""))}
+
+func reroll_shop() -> Dictionary:
+	var cost := stock.reroll_cost()
+	if state.gold < cost:
+		return {"ok": false, "reason": "not enough gold"}
+	state.gold -= cost
+	stock.reroll(SHOP_POOL, _rng)
+	return {"ok": true, "cost": cost}
+
+func sell_equipment(uid: String) -> Dictionary:
+	var entry := inventory.find(uid)
+	if entry.is_empty():
+		return {"ok": false, "reason": "not in inventory"}
+	if bool(entry.get("locked", false)):
+		return {"ok": false, "reason": "locked"}
+	if party != null and uid in party.equipped_uids():
+		return {"ok": false, "reason": "equipped"}
+	var item_id := inventory.take(uid)
+	var gold: int = inventory.sell_price(item_id)
+	state.gold += gold
+	state.gold_earned += gold
+	return {"ok": true, "gold": gold}
+
+func discard_equipment(uid: String) -> Dictionary:
+	var entry := inventory.find(uid)
+	if entry.is_empty():
+		return {"ok": false, "reason": "not in inventory"}
+	if bool(entry.get("locked", false)):
+		return {"ok": false, "reason": "locked"}
+	if party != null and uid in party.equipped_uids():
+		return {"ok": false, "reason": "equipped"}
+	inventory.take(uid)
+	return {"ok": true}
+
+func toggle_lock(uid: String) -> Dictionary:
+	var entry := inventory.find(uid)
+	if entry.is_empty():
+		return {"ok": false, "reason": "not in inventory"}
+	entry["locked"] = not bool(entry.get("locked", false))
+	return {"ok": true, "locked": bool(entry["locked"])}
+
+func use_consumable(item_id: String) -> Dictionary:
+	var definition := Inventory.load_definition(item_id)
+	if definition == null or definition.slot != "consumable":
+		return {"ok": false, "reason": "not usable"}
+	if not inventory.take_stack(item_id):
+		return {"ok": false, "reason": "none left"}
+	if definition.effect_type == "heal":
+		_heal_party(float(definition.effect_value))
+	elif definition.effect_type == "xp":
+		party.award_xp(int(definition.effect_value))
+	sync_party()
+	return {"ok": true}
+
+func sell_stack(item_id: String) -> Dictionary:
+	var definition := Inventory.load_definition(item_id)
+	if definition == null or not definition.stackable:
+		return {"ok": false, "reason": "not sellable stack"}
+	if not inventory.take_stack(item_id):
+		return {"ok": false, "reason": "none left"}
+	var gold: int = inventory.sell_price(item_id)
+	state.gold += gold
+	state.gold_earned += gold
+	return {"ok": true, "gold": gold}
+
 func advance() -> void:
 	if not state.is_ongoing():
 		return
@@ -134,6 +227,7 @@ func snapshot() -> Dictionary:
 		"claimed": state.claimed.duplicate(),
 		"status": state.status,
 		"party": state.party_snapshot.duplicate(true),
+		"inventory": inventory.snapshot(),
 	}
 
 func load_snapshot(data: Dictionary) -> bool:
@@ -153,19 +247,23 @@ func load_snapshot(data: Dictionary) -> bool:
 	state.claimed = claimed_list
 	state.party_snapshot = (data.get("party", []) as Array).duplicate(true)
 	_rng.seed = state.seed_value + state.node_index
+	inventory = Inventory.new()
+	inventory.load_data(data.get("inventory", {}) as Dictionary)
 	restore_party()
 	return true
 
 func sync_party() -> void:
 	if party == null:
 		return
+	party.inventory = inventory
 	var list: Array = []
 	for hero in party.members:
-		list.append({"id": hero.hero_id, "level": hero.level, "xp": hero.xp, "hp_pct": hero.hp_pct})
+		list.append({"id": hero.hero_id, "level": hero.level, "xp": hero.xp, "hp_pct": hero.hp_pct, "equipment": hero.equipment.duplicate()})
 	state.party_snapshot = list
 
 func restore_party() -> void:
 	party = Party.new()
+	party.inventory = inventory
 	party.members.clear()
 	for entry in state.party_snapshot:
 		var hero := HeroInstance.new()
@@ -173,6 +271,7 @@ func restore_party() -> void:
 		hero.level = maxi(1, int(entry.get("level", 1)))
 		hero.xp = int(entry.get("xp", 0))
 		hero.hp_pct = clampf(float(entry.get("hp_pct", 1.0)), 0.0, 1.0)
+		hero.equipment = (entry.get("equipment", {}) as Dictionary).duplicate()
 		party.members.append(hero)
 
 func pending_boons() -> Array:

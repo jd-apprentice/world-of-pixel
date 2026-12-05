@@ -66,3 +66,12 @@ Expected: `SMOKE` PASS lines, no script errors.
   `godot --headless --path . --script res://tests/test_run.gd`
   (path, determinism, idempotent claims, events, rest, defeat,
   victory, snapshot roundtrip).
+
+## Prompt 06 checks
+
+- Shop and inventory: F6 on run root, grant gold via a fight, open
+  Shop and Inventory (equip, sell, lock, use potion).
+- Headless economy drills:
+  `godot --headless --path . --script res://tests/test_shop.gd`
+  (pool, buy, reroll, equip rules, caps, locks, consumables,
+  relics, persistence).

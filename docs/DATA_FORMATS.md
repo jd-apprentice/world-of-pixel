@@ -19,6 +19,10 @@ Resource classes in `scripts/data/`, content in `data/`.
   (`[{kind, ref}]`, kinds fight|elite|event|shop|rest|boss).
 - `RunEventDefinition` (`data/events/<id>.tres`): title, text,
   options (`[{label, gold, heal_pct, xp, result}]`).
+- `ItemDefinition` (`data/items/<id>.tres`): id, display_name,
+  description, slot (weapon|armor|accessory|consumable|material|
+  relic), rarity, price, stackable, stat_flat, stat_pct,
+  effect_type, effect_value, party_wide.
 - `BoonDefinition` (`data/boons/<id>.tres`): display_name,
   description, heal_pct, xp, gold_flat.
 - `TraitDefinition` (`data/traits/<id>.tres`): display_name,

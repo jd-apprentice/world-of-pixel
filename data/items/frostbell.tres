@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "frostbell"
+display_name = "Frostbell"
+description = "Its chime steadies every arm. Party +5% attack while owned."
+slot = "relic"
+rarity = "rare"
+price = 60
+stat_pct = {"attack": 0.05}
+party_wide = true

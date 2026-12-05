@@ -42,10 +42,9 @@ func has_save() -> bool:
 func start_run(seed_value: int = 0) -> bool:
 	if seed_value == 0:
 		seed_value = randi()
-	party = Party.default_party()
 	if not flow.start_new("zone_glacier", seed_value):
 		return false
-	flow.party = party
+	party = flow.party
 	_autosave()
 	show_screen(SCREEN_PREPARATION)
 	EventBus.run_started.emit("run_%d" % seed_value)
@@ -107,6 +106,63 @@ func leave_shop() -> void:
 	flow.leave_shop()
 	_autosave()
 	_show_current_node()
+
+func party_battle_stats(hero: HeroInstance) -> UnitStats:
+	return party.battle_stats_for(hero)
+
+func shop_open() -> void:
+	flow.open_shop()
+
+func shop_buy(uid: String) -> Dictionary:
+	var result: Dictionary = flow.buy_offer(uid)
+	party = flow.party
+	_autosave()
+	return result
+
+func shop_reroll() -> Dictionary:
+	var result: Dictionary = flow.reroll_shop()
+	_autosave()
+	return result
+
+func inv_equip(hero_index: int, slot: String, uid: String) -> Dictionary:
+	if hero_index < 0 or hero_index >= party.members.size():
+		return {"ok": false, "reason": "no hero"}
+	var result: Dictionary = party.equip(party.members[hero_index], slot, uid)
+	_autosave()
+	return result
+
+func inv_unequip(hero_index: int, slot: String) -> Dictionary:
+	if hero_index < 0 or hero_index >= party.members.size():
+		return {"ok": false, "reason": "no hero"}
+	var result: Dictionary = party.unequip(party.members[hero_index], slot)
+	_autosave()
+	return result
+
+func inv_sell(uid: String) -> Dictionary:
+	var result: Dictionary = flow.sell_equipment(uid)
+	_autosave()
+	return result
+
+func inv_discard(uid: String) -> Dictionary:
+	var result: Dictionary = flow.discard_equipment(uid)
+	_autosave()
+	return result
+
+func inv_lock(uid: String) -> Dictionary:
+	var result: Dictionary = flow.toggle_lock(uid)
+	_autosave()
+	return result
+
+func inv_use(item_id: String) -> Dictionary:
+	var result: Dictionary = flow.use_consumable(item_id)
+	party = flow.party
+	_autosave()
+	return result
+
+func inv_sell_stack(item_id: String) -> Dictionary:
+	var result: Dictionary = flow.sell_stack(item_id)
+	_autosave()
+	return result
 
 func show_screen(screen_id: String) -> void:
 	current_screen = screen_id

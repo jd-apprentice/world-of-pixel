@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "iron_plate"
+display_name = "Iron Plate"
+description = "Heavy glacier-forged plate. +4 defense, +20 max HP."
+slot = "armor"
+rarity = "rare"
+price = 35
+stat_flat = {"defense": 4.0, "max_hp": 20.0}

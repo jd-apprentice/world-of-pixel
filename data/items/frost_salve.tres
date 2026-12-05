@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "frost_salve"
+display_name = "Frost Salve"
+description = "Fully restores the whole party. Use outside battle."
+slot = "consumable"
+rarity = "rare"
+price = 40
+stackable = true
+effect_type = "heal"
+effect_value = 1.0

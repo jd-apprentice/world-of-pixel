@@ -2,9 +2,14 @@
 
 ## Unreleased
 
-- `code/05-run-loop.md`: done (commit pending, Prompt 05 run).
-  Fixed 5-node path, idempotent rewards, events, rest, continue,
-  summary, run drills.
+- `code/06-economy-inventory.md`: done (commit pending, Prompt 06
+  economy). 12 items, shop with reroll, inventory rules, equipment
+  stats, relics, 39 headless drills.
+
+## 2026-12-05
+
+- `code/05-run-loop.md`: done (`839a5fc`). Fixed 5-node path,
+  idempotent rewards, events, rest, continue, summary.
 
 ## 2026-12-05
 

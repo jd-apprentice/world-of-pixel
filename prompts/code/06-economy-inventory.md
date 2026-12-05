@@ -2,7 +2,7 @@
 id: 06-economy-inventory
 title: Economy, shop, inventory and equipment
 version: 1.0.0
-status: pending
+status: done
 updated: 2026-12-05
 ---
 

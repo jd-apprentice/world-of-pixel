@@ -8,6 +8,7 @@ extends Resource
 @export var level: int = 1
 @export var xp: int = 0
 @export var hp_pct: float = 1.0
+@export var equipment: Dictionary = {}
 
 static func xp_for_next(current_level: int) -> int:
 	return 100 * current_level

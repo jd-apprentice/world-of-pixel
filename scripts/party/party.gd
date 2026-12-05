@@ -6,6 +6,7 @@ extends RefCounted
 
 var members: Array[HeroInstance] = []
 var max_size: int = 4
+var inventory: Inventory = null
 
 static func default_party() -> Party:
 	var party := Party.new()
@@ -85,7 +86,101 @@ func battle_stats_for(hero: HeroInstance) -> UnitStats:
 	stats.attack *= 1.0 + float(mods["attack_pct"])
 	stats.attack_speed *= 1.0 + float(mods["attack_speed_pct"])
 	stats.defense += float(mods["defense_flat"])
+	_apply_equipment(hero, stats)
+	_apply_relics(stats)
 	return stats
+
+## Equipped flat stats add first, then equipped pct multiplies.
+## Relics apply their pct party-wide while owned.
+func _apply_equipment(hero: HeroInstance, stats: UnitStats) -> void:
+	if inventory == null:
+		return
+	for slot in hero.equipment.keys():
+		var definition := _equipped_definition(str(hero.equipment[slot]))
+		if definition == null:
+			continue
+		for key in (definition.stat_flat as Dictionary).keys():
+			_add_flat(stats, str(key), float(definition.stat_flat[key]))
+		for key in (definition.stat_pct as Dictionary).keys():
+			_add_pct(stats, str(key), float(definition.stat_pct[key]))
+
+func _apply_relics(stats: UnitStats) -> void:
+	if inventory == null:
+		return
+	for entry in inventory.equipment:
+		var definition := Inventory.load_definition(str(entry["item_id"]))
+		if definition == null or not definition.party_wide:
+			continue
+		for key in (definition.stat_pct as Dictionary).keys():
+			_add_pct(stats, str(key), float(definition.stat_pct[key]))
+
+func _add_flat(stats: UnitStats, key: String, value: float) -> void:
+	match key:
+		"max_hp":
+			stats.max_hp += value
+		"attack":
+			stats.attack += value
+		"defense":
+			stats.defense += value
+		"attack_speed":
+			stats.attack_speed += value
+
+func _add_pct(stats: UnitStats, key: String, value: float) -> void:
+	match key:
+		"max_hp":
+			stats.max_hp *= 1.0 + value
+		"attack":
+			stats.attack *= 1.0 + value
+		"defense":
+			stats.defense *= 1.0 + value
+		"attack_speed":
+			stats.attack_speed *= 1.0 + value
+
+func _equipped_definition(uid: String) -> ItemDefinition:
+	if inventory == null:
+		return null
+	var entry := inventory.find(uid)
+	if entry.is_empty():
+		return null
+	return Inventory.load_definition(str(entry["item_id"]))
+
+func equipped_uids() -> Array:
+	var out: Array = []
+	for hero in members:
+		for uid in hero.equipment.values():
+			out.append(str(uid))
+	return out
+
+## Equip with validation. Swaps the old occupant back to inventory.
+func equip(hero: HeroInstance, slot: String, uid: String) -> Dictionary:
+	if inventory == null:
+		return {"ok": false, "reason": "no inventory"}
+	var hero_definition := hero.load_definition()
+	if hero_definition == null:
+		return {"ok": false, "reason": "unknown hero"}
+	if not hero_definition.equipment_slots.has(slot):
+		return {"ok": false, "reason": "slot not on hero"}
+	var entry := inventory.find(uid)
+	if entry.is_empty():
+		return {"ok": false, "reason": "item not in inventory"}
+	var definition := Inventory.load_definition(str(entry["item_id"]))
+	if definition == null:
+		return {"ok": false, "reason": "unknown item"}
+	if definition.slot != slot:
+		return {"ok": false, "reason": "slot mismatch"}
+	if uid in equipped_uids():
+		return {"ok": false, "reason": "already equipped"}
+	var swapped := ""
+	if hero.equipment.has(slot):
+		swapped = str(hero.equipment[slot])
+	hero.equipment[slot] = uid
+	return {"ok": true, "swapped": swapped}
+
+func unequip(hero: HeroInstance, slot: String) -> Dictionary:
+	if not hero.equipment.has(slot):
+		return {"ok": false, "reason": "slot empty"}
+	hero.equipment.erase(slot)
+	return {"ok": true}
 
 func award_xp(amount: int) -> void:
 	for hero in members:
