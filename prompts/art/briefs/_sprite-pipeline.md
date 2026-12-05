@@ -57,3 +57,19 @@ target `assets/characters/<kind>/<id>/portrait.png`.
 - Roster, battle and HUD draw it with no code changes.
 - Checks: `test_ui.gd` strip size plus frame mapping.
 - Human verifies in the editor at 640x360 before approval.
+
+## Run log (exact prompts executed)
+
+2026-12-05 menu_bg: menu illustration prompt (BRIEF-bg-menu.md),
+no reference images.
+2026-12-05 knight_sheet: model sheet prompt (BRIEF-knight-sheet.md),
+no reference images.
+2026-12-05 knight_v2 strip: image edit on `knight_ref.jpg`,
+4-in-a-row strip prompt (BRIEF-knight-sprite-v2.md).
+2026-12-05 knight_portrait_gen: image edit on `knight_ref.jpg`,
+head-and-shoulders with eyes visible through the visor.
+2026-12-05 knight 6-frame set (image edits on `knight_ref.jpg`):
+- idle2: same guard stance, breathing variation, cape shifted.
+- runB: opposite stride, other leg forward, cape flowing back.
+- attack: clean sword thrust right, full body, nothing cropped,
+  no white silhouette shapes nearby.

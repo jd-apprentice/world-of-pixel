@@ -43,6 +43,7 @@ var target: BattleUnit = null
 var controller: Node = null
 
 var _cooldown: float = 0.0
+var _anim_t: float = 0.0
 var _telegraph_left: float = 0.0
 var _hit_flash: float = 0.0
 var _stun_left: float = 0.0
@@ -102,6 +103,7 @@ func _physics_process(delta: float) -> void:
 	var step: float = controller.clock_scale(delta)
 	if step <= 0.0:
 		return
+	_anim_t += step
 	_tick_statuses(step)
 	if state == State.DEAD:
 		return
@@ -325,14 +327,16 @@ func _state_letter() -> String:
 	return "I"
 
 func _sprite_frame() -> int:
+	var blink := int(_anim_t * 6.0) % 2
 	match state:
 		State.MOVING:
-			return 1
+			return 2 + blink
 		State.ATTACKING, State.CASTING:
-			return 2
+			return 4
 		State.HIT, State.STUNNED:
-			return 3
-	return 0
+			return 5
+		_:
+			return blink
 
 func _draw() -> void:
 	if state == State.DEAD and sprite_sheet == null:

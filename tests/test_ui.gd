@@ -204,14 +204,20 @@ func _sprite_strip() -> void:
 	_check("knight strip loads", strip != null)
 	if strip == null:
 		return
-	_check("strip is 4x64 cells", strip.get_size() == Vector2(256, 64))
+	_check("strip is 6x64 cells", strip.get_size() == Vector2(384, 64))
 	var unit := _unit()
 	unit.sprite_sheet = strip
+	unit._anim_t = 0.0
 	unit.state = BattleUnit.State.IDLE
 	_check("idle maps frame 0", unit._sprite_frame() == 0)
+	unit._anim_t = 0.2
+	_check("idle breathes frame 1", unit._sprite_frame() == 1)
 	unit.state = BattleUnit.State.MOVING
-	_check("move maps frame 1", unit._sprite_frame() == 1)
+	unit._anim_t = 0.0
+	_check("move maps frame 2", unit._sprite_frame() == 2)
+	unit._anim_t = 0.2
+	_check("stride alternates frame 3", unit._sprite_frame() == 3)
 	unit.state = BattleUnit.State.ATTACKING
-	_check("attack maps frame 2", unit._sprite_frame() == 2)
+	_check("attack maps frame 4", unit._sprite_frame() == 4)
 	unit.state = BattleUnit.State.HIT
-	_check("hit maps frame 3", unit._sprite_frame() == 3)
+	_check("hit maps frame 5", unit._sprite_frame() == 5)
