@@ -4,9 +4,6 @@
 640x360 pixel-perfect. Party left, enemies right, fully automatic
 battles; strategy lives in preparation and between encounters.
 
-Built on Maaack's Game Template (menus, options, loading, music).
-See [Attribution](/addons/maaacks_game_template/ATTRIBUTION.md).
-
 ## Structure
 
 ```text
